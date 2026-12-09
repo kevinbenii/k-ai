@@ -11,7 +11,7 @@ const policy = [
     // Toasts and the lightbox set inline styles
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${api}`,
-    `connect-src 'self' ${api} ${origin(config.contactUrl)}`,
+    `connect-src 'self' ${api} ${origin(config.contactUrl)} ${origin(config.aiUrl)}`,
     `frame-src ${config.videoHosts.map(origin).join(" ")}`,
     "font-src 'self'",
     "object-src 'none'",

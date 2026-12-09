@@ -2,7 +2,7 @@ import "./Study.css";
 import Breadcrumb from "../../components/breadcrumb/Breadcrumb";
 import DetailSidebar from "../../components/detailsidebar/DetailSidebar";
 import ProfileCard from "../../components/profilecard/ProfileCard";
-import TryBox from "../../components/trybox/TryBox";
+import AiTryBox from "../../components/aitrybox/AiTryBox";
 import InfoCard from "../../components/infocard/InfoCard";
 
 // Study tool page
@@ -24,7 +24,7 @@ const Study = () => {
 
                     <div className="detail-section">
                         <h2>Try Study</h2>
-                        <TryBox placeholder="Upload your notes, slides, or readings, or describe what you're studying for…" />
+                        <AiTryBox tool="study" />
                     </div>
 
                     <div className="detail-section">

@@ -2,7 +2,7 @@ import "./CodeFixer.css";
 import Breadcrumb from "../../components/breadcrumb/Breadcrumb";
 import DetailSidebar from "../../components/detailsidebar/DetailSidebar";
 import ProfileCard from "../../components/profilecard/ProfileCard";
-import TryBox from "../../components/trybox/TryBox";
+import AiTryBox from "../../components/aitrybox/AiTryBox";
 import InfoCard from "../../components/infocard/InfoCard";
 
 // Code Fixer tool page
@@ -24,7 +24,7 @@ const CodeFixer = () => {
 
                     <div className="detail-section">
                         <h2>Try Code Fixer</h2>
-                        <TryBox placeholder="Paste your code, or upload a file to review…" />
+                        <AiTryBox tool="codefixer" />
                     </div>
 
                     <div className="detail-section">

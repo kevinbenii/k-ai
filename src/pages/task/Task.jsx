@@ -2,7 +2,7 @@ import "./Task.css";
 import Breadcrumb from "../../components/breadcrumb/Breadcrumb";
 import DetailSidebar from "../../components/detailsidebar/DetailSidebar";
 import ProfileCard from "../../components/profilecard/ProfileCard";
-import TryBox from "../../components/trybox/TryBox";
+import AiTryBox from "../../components/aitrybox/AiTryBox";
 import InfoCard from "../../components/infocard/InfoCard";
 
 // Task tool page
@@ -24,7 +24,7 @@ const Task = () => {
 
                     <div className="detail-section">
                         <h2>Try Task</h2>
-                        <TryBox placeholder="Describe what's on your plate, or upload meeting notes or a task list…" />
+                        <AiTryBox tool="task" />
                     </div>
 
                     <div className="detail-section">
