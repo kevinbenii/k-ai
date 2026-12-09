@@ -1,6 +1,7 @@
 import "./Footer.css";
 import { Link } from "react-router-dom";
 import Logo from "../logo/Logo";
+import { PROJECTS, HOME, projectHref } from "../../kb/projects.js";
 
 // Footer
 const Footer = () => {
@@ -20,6 +21,14 @@ const Footer = () => {
                         <Link to="/writing">Writing and Creativity</Link>
                     </div>
                     <div className="footer-col">
+                        <span className="footer-col-title">MORE BY KEVIN BENI</span>
+                        {PROJECTS.filter((p) => p.id !== "kai").map((p) => (
+                            <a key={p.id} href={projectHref(p)} className="footer-project">
+                                <i style={{ background: p.color }} aria-hidden="true" />{p.name}
+                            </a>
+                        ))}
+                    </div>
+                    <div className="footer-col">
                         <span className="footer-col-title">SITE</span>
                         <Link to="/directory">AI Directory</Link>
                         <Link to="/help">Help</Link>
@@ -27,7 +36,7 @@ const Footer = () => {
                     </div>
                 </div>
                 <div className="footer-bottom">
-                    <span>&copy; Kevin Beni</span>
+                    <span>&copy; {new Date().getFullYear()} <a href={HOME}>Kevin Beni</a>. All rights reserved.</span>
                     <a href="https://github.com/kevinbenii/k-ai/blob/main/LEGAL.md" target="_blank" rel="noopener noreferrer">Legal and privacy</a>
                 </div>
             </div>

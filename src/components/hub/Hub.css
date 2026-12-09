@@ -50,3 +50,14 @@
         padding-bottom: 70px;
     }
 }
+
+/* Portfolio redesign: glowing category nodes */
+.hub .hub-node circle {
+    fill: #1a2142;
+    stroke: rgba(129, 140, 248, 0.45);
+}
+
+.hub .hub-diagram line {
+    stroke: rgba(129, 140, 248, 0.28);
+    stroke-dasharray: 3 4;
+}

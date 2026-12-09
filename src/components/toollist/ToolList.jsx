@@ -26,7 +26,10 @@ const ToolList = (props) => {
     const [editing, setEditing] = useState(null);
     const [deleting, setDeleting] = useState(null);
 
-    // Get the tools once when the page loads
+    // Bumping this number loads the tools again (Try again button)
+    const [attempt, setAttempt] = useState(0);
+
+    // Get the tools when the page loads (and on retry)
     useEffect(() => {
         (async () => {
             try {
@@ -37,7 +40,12 @@ const ToolList = (props) => {
                 setMessage("Sorry, the tools could not be loaded.");
             }
         })();
-    }, []);
+    }, [attempt]);
+
+    const retry = () => {
+        setMessage("Loading tools...");
+        setAttempt((n) => n + 1);
+    };
 
     // New tool from the server goes into the list right away
     const addTool = (tool) => {
@@ -76,8 +84,39 @@ const ToolList = (props) => {
         shown = shown.slice(0, props.limit);
     }
 
+    // Loading: skeleton cards in the same grid as the real ones
+    if (message === "Loading tools...") {
+        return (
+            <>
+                <p className="tool-list-message tool-list-message--sr" role="status">{message}</p>
+                {Array.from({ length: Math.min(props.limit || 6, 6) }, (_, i) => (
+                    <div key={i} className="k-skeleton tool-skeleton" aria-hidden="true" />
+                ))}
+            </>
+        );
+    }
+
+    // Error: friendly message with a retry (the free API host can take ~30 s to wake up)
     if (message) {
-        return <p className="tool-list-message">{message}</p>;
+        return (
+            <div className="tool-list-message k-empty" role="alert">
+                <div className="k-empty__icon" aria-hidden="true">⟳</div>
+                <p className="k-empty__title">{message}</p>
+                <p>The directory server may be waking up. This usually takes under a minute.</p>
+                <button type="button" className="btn btn-secondary" onClick={retry}>Try again</button>
+            </div>
+        );
+    }
+
+    // Empty category
+    if (shown.length === 0 && !props.canAdd) {
+        return (
+            <div className="tool-list-message k-empty">
+                <div className="k-empty__icon" aria-hidden="true">✦</div>
+                <p className="k-empty__title">No tools here yet</p>
+                <p>Be the first to add one from the AI Directory.</p>
+            </div>
+        );
     }
 
     return (
