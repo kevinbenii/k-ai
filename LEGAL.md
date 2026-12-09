@@ -33,6 +33,8 @@ Shipped in the website (all permissive, commercial use allowed with attribution)
 | @anthropic-ai/sdk | Apache-2.0 |
 | react-hot-toast | MIT |
 | yet-another-react-lightbox | MIT |
+| Inter typeface (self-hosted, `src/kb/fonts/OFL-Inter.txt`) | SIL Open Font License 1.1 |
+| GitHub mark (Octicons) | MIT |
 
 Build and test tools (not shipped): react-scripts, Testing Library, gh-pages (MIT).
 

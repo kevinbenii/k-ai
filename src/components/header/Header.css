@@ -27,3 +27,25 @@
         padding-bottom: 20px;
     }
 }
+
+/* Portfolio redesign: frosted sticky header */
+.site-header {
+    background: rgba(10, 13, 24, 0.78);
+    backdrop-filter: saturate(160%) blur(12px);
+    -webkit-backdrop-filter: saturate(160%) blur(12px);
+}
+
+.site-header-inner {
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+@media only screen and (min-width: 768px) {
+    .site-header-inner { padding-top: 12px; padding-bottom: 12px; }
+}
+
+/* Keep the menu button level with the smaller logo */
+.site-header .main-nav .nav-toggle {
+    top: 10px;
+    border-radius: 12px;
+}

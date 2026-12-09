@@ -6,6 +6,23 @@
     padding: 40px 0;
 }
 
+.tool-list-message.k-empty {
+    padding: 36px 20px;
+}
+
+.tool-list-message--sr {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    padding: 0;
+}
+
+.tool-skeleton {
+    min-height: 260px;
+}
+
 /* Add a tool card */
 .add-tool-card {
     display: flex;
@@ -26,7 +43,7 @@
 
 .add-tool-card:hover {
     border-color: var(--color-accent);
-    background: rgba(124, 92, 252, 0.08);
+    background: var(--color-accent-soft);
 }
 
 .add-tool-card .plus {

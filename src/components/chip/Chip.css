@@ -10,7 +10,7 @@
 
 /* Highlighted chip */
 .chip.active {
-    background: rgba(124, 92, 252, 0.16);
+    background: rgba(129, 140, 248, 0.16);
     border-color: var(--color-accent);
     color: var(--color-text);
     font-weight: 600;

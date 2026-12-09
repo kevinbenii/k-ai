@@ -80,6 +80,20 @@
 /* Larger screens */
 @media only screen and (min-width: 900px) {
     .site-footer .footer-top {
-        grid-template-columns: 1.6fr 1fr 1fr;
+        grid-template-columns: 1.4fr 1fr 1fr 1fr;
     }
+}
+
+/* Portfolio project links */
+.site-footer .footer-project {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.site-footer .footer-project i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex: none;
 }
