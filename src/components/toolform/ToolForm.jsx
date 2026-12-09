@@ -2,33 +2,10 @@ import "./ToolForm.css";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import axios from "axios";
-
-// Categories (same as the server)
-const categories = [
-    "Education and Research",
-    "Coding and Technology",
-    "Business and Productivity",
-    "Writing and Creativity"
-];
+import { categories, checkTool, errorMessage } from "../../lib/tools";
 
 // Empty form
 const emptyForm = { name: "", category: "", description: "", price: "", platform: "", img: null };
-
-// Check the form (same rules as the server's Joi validation)
-const checkForm = (form, imageNeeded) => {
-    const name = form.name.trim();
-    const description = form.description.trim();
-    const price = form.price.trim();
-    const platform = form.platform.trim();
-
-    if (name.length < 2 || name.length > 30) return "Name must be 2 to 30 characters.";
-    if (!categories.includes(form.category)) return "Please choose a category.";
-    if (description.length < 5 || description.length > 120) return "Description must be 5 to 120 characters.";
-    if (price.length < 2 || price.length > 30) return "Price must be 2 to 30 characters.";
-    if (platform.length < 2 || platform.length > 30) return "Platform must be 2 to 30 characters.";
-    if (imageNeeded && !form.img) return "Please choose an image for the tool.";
-    return "";
-};
 
 // Add or edit a tool (editing when a tool is passed in)
 const ToolForm = (props) => {
@@ -62,7 +39,7 @@ const ToolForm = (props) => {
         event.preventDefault();
 
         // Client side validation (image only needed when adding)
-        const problem = checkForm(form, !editing);
+        const problem = checkTool(form, !editing);
         if (problem) {
             setStatus("error");
             setResult(problem);
@@ -85,7 +62,7 @@ const ToolForm = (props) => {
         try {
             let response;
             if (editing) {
-                response = await axios.put(props.server + "/api/tools/" + props.tool._id, formData);
+                response = await axios.put(props.server + "/api/tools/" + encodeURIComponent(props.tool._id), formData);
                 setResult(response.data.name + " was updated!");
             } else {
                 response = await axios.post(props.server + "/api/tools", formData);
@@ -97,7 +74,7 @@ const ToolForm = (props) => {
             props.onSaved(response.data);
         } catch (error) {
             setStatus("error");
-            setResult(error.response ? error.response.data : "Sorry, something went wrong. Please try again.");
+            setResult(errorMessage(error, "Sorry, something went wrong. Please try again."));
         }
     };
 

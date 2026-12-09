@@ -59,6 +59,14 @@
     padding-top: 22px;
     font-size: 0.8125rem;
     color: var(--color-muted);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    justify-content: space-between;
+}
+
+.site-footer .footer-bottom a {
+    color: var(--color-muted);
 }
 
 /* Medium screens */

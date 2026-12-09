@@ -2,6 +2,7 @@ import "./DeleteToolDialog.css";
 import { useState } from "react";
 import { createPortal } from "react-dom";
 import axios from "axios";
+import { errorMessage } from "../../lib/tools";
 
 // Delete a tool (asks first)
 const DeleteToolDialog = (props) => {
@@ -16,13 +17,13 @@ const DeleteToolDialog = (props) => {
         setResult("Deleting...");
 
         try {
-            await axios.delete(props.server + "/api/tools/" + tool._id);
+            await axios.delete(props.server + "/api/tools/" + encodeURIComponent(tool._id));
             setStatus("success");
             setResult(tool.name + " was deleted.");
             props.onDeleted(tool._id);
         } catch (error) {
             setStatus("error");
-            setResult(error.response ? error.response.data : "Sorry, the tool could not be deleted. Please try again.");
+            setResult(errorMessage(error, "Sorry, the tool could not be deleted. Please try again."));
         }
     };
 

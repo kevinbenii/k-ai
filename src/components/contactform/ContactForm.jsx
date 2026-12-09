@@ -1,5 +1,6 @@
 import "./ContactForm.css";
 import toast from "react-hot-toast";
+import config from "../../config.json";
 
 // Contact form (sends through Web3Forms without leaving the page)
 const ContactForm = () => {
@@ -13,7 +14,7 @@ const ContactForm = () => {
         const sending = toast.loading("Sending...");
 
         try {
-            const response = await fetch("https://api.web3forms.com/submit", {
+            const response = await fetch(config.contactUrl, {
                 method: "POST",
                 body: formData
             });
