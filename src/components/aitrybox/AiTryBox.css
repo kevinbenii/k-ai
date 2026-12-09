@@ -1,0 +1,142 @@
+/* AI try box (builds on the try-box look) */
+.ai-try .try-box textarea {
+    width: 100%;
+    min-height: 140px;
+    resize: vertical;
+    background: transparent;
+    border: none;
+    color: var(--color-text, #f3f4fa);
+    font: inherit;
+    line-height: 1.5;
+    margin-bottom: 16px;
+}
+
+.ai-try .try-box textarea:focus {
+    outline: none;
+}
+
+.ai-try .try-box:focus-within {
+    border-color: rgba(124, 92, 255, 0.6);
+}
+
+.ai-try .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.ai-try .buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.ai-try .count,
+.ai-try .key-bar,
+.ai-try .hint {
+    font-size: 0.8125rem;
+    color: var(--color-muted);
+}
+
+.ai-try .key-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+    margin-top: 14px;
+}
+
+.ai-try .link-button {
+    background: none;
+    border: none;
+    padding: 0;
+    color: #a996ff;
+    font: inherit;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+.ai-try .key-form {
+    display: grid;
+    gap: 10px;
+    margin-top: 14px;
+    padding: 18px 20px;
+    border: 1px solid var(--color-border);
+    border-radius: 16px;
+    background: var(--color-surface);
+}
+
+.ai-try .key-form input[type="password"] {
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--color-border);
+    background: rgba(243, 244, 250, 0.04);
+    color: inherit;
+    font: inherit;
+}
+
+.ai-try .key-form .remember {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    font-size: 0.875rem;
+}
+
+.ai-try .key-form .btn {
+    justify-self: start;
+}
+
+.ai-try .ai-error {
+    margin-top: 14px;
+    color: #ff8a8a;
+}
+
+.ai-try .ai-result {
+    margin-top: 20px;
+    padding: 22px 24px;
+    border: 1px solid var(--color-border);
+    border-radius: 20px;
+    background: var(--color-surface);
+}
+
+.ai-try .sample-tag {
+    display: inline-block;
+    font-size: 0.6875rem;
+    letter-spacing: 0.08em;
+    color: #a996ff;
+    margin-bottom: 8px;
+}
+
+.ai-try .ai-section {
+    margin-top: 16px;
+}
+
+.ai-try .ai-section h4 {
+    margin-bottom: 8px;
+}
+
+.ai-try .ai-section ul {
+    padding-left: 20px;
+    display: grid;
+    gap: 6px;
+    white-space: pre-line;
+}
+
+.ai-try .ai-section pre {
+    overflow-x: auto;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.35);
+    font-size: 0.875rem;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}

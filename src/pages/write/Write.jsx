@@ -2,7 +2,7 @@ import "./Write.css";
 import Breadcrumb from "../../components/breadcrumb/Breadcrumb";
 import DetailSidebar from "../../components/detailsidebar/DetailSidebar";
 import ProfileCard from "../../components/profilecard/ProfileCard";
-import TryBox from "../../components/trybox/TryBox";
+import AiTryBox from "../../components/aitrybox/AiTryBox";
 import InfoCard from "../../components/infocard/InfoCard";
 
 // Write tool page
@@ -24,7 +24,7 @@ const Write = () => {
 
                     <div className="detail-section">
                         <h2>Try Write</h2>
-                        <TryBox placeholder="Paste a draft, or describe what you want to write…" />
+                        <AiTryBox tool="write" />
                     </div>
 
                     <div className="detail-section">
