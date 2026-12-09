@@ -28,6 +28,7 @@ const Footer = () => {
                 </div>
                 <div className="footer-bottom">
                     <span>&copy; Kevin Beni</span>
+                    <a href="https://github.com/kevinbenii/k-ai/blob/main/LEGAL.md" target="_blank" rel="noopener noreferrer">Legal and privacy</a>
                 </div>
             </div>
         </footer>

@@ -2,6 +2,7 @@ import "./ToolDialog.css";
 import { useEffect } from "react";
 import { createPortal } from "react-dom";
 import { Link } from "react-router-dom";
+import { safeToolLink } from "../../lib/tools";
 
 // Tool details dialog
 const ToolDialog = (props) => {
@@ -25,7 +26,7 @@ const ToolDialog = (props) => {
                 <button type="button" className="close" onClick={props.close} aria-label="Close">&times;</button>
 
                 <img src={props.image} alt={tool.name} />
-                <span className="tag">{tool.category.toUpperCase()}</span>
+                <span className="tag">{String(tool.category || "").toUpperCase()}</span>
                 <h2>{tool.name}</h2>
                 <p className="description">{tool.description}</p>
 
@@ -41,7 +42,7 @@ const ToolDialog = (props) => {
                 </div>
 
                 <div className="actions">
-                    <Link to={tool.link} className="btn btn-primary" onClick={props.close}>Learn more &rarr;</Link>
+                    <Link to={safeToolLink(tool)} className="btn btn-primary" onClick={props.close}>Learn more &rarr;</Link>
                     <button type="button" className="btn btn-secondary" onClick={props.onEdit}>Edit</button>
                     <button type="button" className="btn btn-secondary delete" onClick={props.onDelete}>Delete</button>
                 </div>

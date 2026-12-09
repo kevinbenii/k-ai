@@ -1,0 +1,9 @@
+# Default rules, plus one allowance: the Web3Forms access key is designed to be public
+# (it only lets the form email the site owner), so it is not a leaked secret.
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Web3Forms public form access key"
+regexTarget = "line"
+regexes = ['''name="access_key"''']

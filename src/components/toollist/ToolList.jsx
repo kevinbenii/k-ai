@@ -6,8 +6,10 @@ import ToolDialog from "../tooldialog/ToolDialog";
 import ToolForm from "../toolform/ToolForm";
 import DeleteToolDialog from "../deletetooldialog/DeleteToolDialog";
 
+import config from "../../config.json";
+
 // K·AI server on Render
-const server = "https://setup-qe5y.onrender.com";
+const server = config.apiUrl;
 
 // Tools loaded from the server
 const ToolList = (props) => {
@@ -29,7 +31,7 @@ const ToolList = (props) => {
         (async () => {
             try {
                 const response = await axios.get(server + "/api/tools");
-                setTools(response.data);
+                setTools(Array.isArray(response.data) ? response.data.filter((tool) => tool && tool._id && tool.name) : []);
                 setMessage("");
             } catch (error) {
                 setMessage("Sorry, the tools could not be loaded.");
