@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunkk_ai||=[]).push([[521],{521(t,e,n){var i=n(209);function s(t){return new Proxy({},{get(e,n){if("symbol"!==typeof n)throw new i.pJ(`\`${t}.${n}\` is not available in this environment; it needs a Node.js-compatible runtime`)}})}const a=s("fs"),o=s("path");n.d(e,["fs",0,a,"path",0,o])}}]);

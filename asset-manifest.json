@@ -1,12 +1,17 @@
 {
   "files": {
-    "main.css": "/k-ai/static/css/main.f3403f44.css",
-    "main.js": "/k-ai/static/js/main.b86bccb5.js",
+    "main.css": "/k-ai/static/css/main.a8d60edb.css",
+    "main.js": "/k-ai/static/js/main.b0957ff6.js",
+    "static/js/4.4c686f67.chunk.js": "/k-ai/static/js/4.4c686f67.chunk.js",
+    "static/js/360.cf3607d0.chunk.js": "/k-ai/static/js/360.cf3607d0.chunk.js",
+    "static/js/521.16bc19e7.chunk.js": "/k-ai/static/js/521.16bc19e7.chunk.js",
     "static/media/logo.png": "/k-ai/static/media/logo.14b0d2a62afdfd1f5218.png",
+    "static/media/inter-latin-ext-wght-normal.woff2": "/k-ai/static/media/inter-latin-ext-wght-normal.8bff79fbfaa8b8167a0b.woff2",
+    "static/media/inter-latin-wght-normal.woff2": "/k-ai/static/media/inter-latin-wght-normal.4f2981d82860061bca3e.woff2",
     "index.html": "/k-ai/index.html"
   },
   "entrypoints": [
-    "static/css/main.f3403f44.css",
-    "static/js/main.b86bccb5.js"
+    "static/css/main.a8d60edb.css",
+    "static/js/main.b0957ff6.js"
   ]
 }
