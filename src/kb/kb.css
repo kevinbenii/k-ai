@@ -267,3 +267,10 @@
 .kb-bar .kb-mark { width: 20px; height: 20px; border-radius: 6px; font-size: 9px; }
 .kb-bar__links { margin-left: auto; display: flex; gap: 16px; }
 .kb-bar svg { width: 14px; height: 14px; fill: currentColor; }
+
+/* Project colour dots as classes (for pages whose CSP forbids inline styles) */
+.kb-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.kb-dot--stormready { background: #0369a1; } .kb-dot--pitchperfect { background: #6d28d9; } .kb-dot--shoplens { background: #047857; }
+.kb-dot--carematch { background: #be123c; } .kb-dot--twibridge { background: #b45309; } .kb-dot--kai { background: #4338ca; } .kb-dot--chores { background: #0f766e; }
+.kb-footer .kb-dot { filter: saturate(1.2) brightness(1.35); }
+.kb-header--static { position: relative; }
