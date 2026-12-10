@@ -1,4 +1,4 @@
-import { checkTool, safeToolLink, errorMessage } from "./tools";
+import { checkTool, safeToolLink, errorMessage, filterTools } from "./tools";
 
 const good = { name: "Quiz Maker", category: "Education and Research", description: "Makes quizzes from notes.", price: "Free", platform: "Web", img: { type: "image/png", size: 1000 } };
 
@@ -58,5 +58,39 @@ describe("errorMessage", () => {
         expect(errorMessage({ response: { data: "<html>oops</html>" } }, "fallback")).toBe("fallback");
         expect(errorMessage({ response: { data: "x".repeat(300) } }, "fallback")).toBe("fallback");
         expect(errorMessage(new Error("network"), "fallback")).toBe("fallback");
+    });
+});
+
+describe("filterTools", () => {
+    const t = (name, category, price, extra = {}) => ({ _id: name, name, category, price, description: "A tool.", platform: "Web", ...extra });
+    const list = [
+        t("Zeta Notes", "Education and Research", "$10/month"),
+        t("alpha Code", "Coding and Technology", "Free", { platform: "VS Code" }),
+        t("Beta Write", "Writing and Creativity", "Freemium"),
+    ];
+
+    test("returns everything in server order by default", () => {
+        expect(filterTools(list).map((x) => x.name)).toEqual(["Zeta Notes", "alpha Code", "Beta Write"]);
+    });
+
+    test("matches every word across fields, ignoring case", () => {
+        expect(filterTools(list, { query: "CODE free" }).map((x) => x.name)).toEqual(["alpha Code"]);
+        expect(filterTools(list, { query: "web writing" }).map((x) => x.name)).toEqual(["Beta Write"]);
+        expect(filterTools(list, { query: "nothing like this" })).toEqual([]);
+    });
+
+    test("filters by category", () => {
+        expect(filterTools(list, { category: "Education and Research" }).map((x) => x.name)).toEqual(["Zeta Notes"]);
+    });
+
+    test("sorts by name and by free first without changing the input", () => {
+        expect(filterTools(list, { sort: "name" }).map((x) => x.name)).toEqual(["alpha Code", "Beta Write", "Zeta Notes"]);
+        expect(filterTools(list, { sort: "free" }).map((x) => x.name)).toEqual(["alpha Code", "Beta Write", "Zeta Notes"]);
+        expect(list[0].name).toBe("Zeta Notes");
+    });
+
+    test("treats regex characters in the query as plain text", () => {
+        expect(filterTools(list, { query: "$10" }).map((x) => x.name)).toEqual(["Zeta Notes"]);
+        expect(() => filterTools(list, { query: "(.*[" })).not.toThrow();
     });
 });

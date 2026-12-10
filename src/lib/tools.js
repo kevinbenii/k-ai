@@ -51,3 +51,32 @@ export const errorMessage = (error, fallback) => {
     }
     return fallback;
 };
+
+// Search, category filter and sort for the directory list.
+// query: matched (case-insensitive, every word) against name, description, category, platform and price.
+// sort: "featured" (server order), "name" (A to Z) or "free" (free and freemium tools first).
+export const sortOptions = [
+    ["featured", "Featured"],
+    ["name", "Name (A to Z)"],
+    ["free", "Free first"]
+];
+
+const isFree = (tool) => /^\s*free/i.test(String(tool.price || ""));
+
+export const filterTools = (tools, { query = "", category = "", sort = "featured" } = {}) => {
+    const words = String(query).toLowerCase().slice(0, 80).split(/\s+/).filter(Boolean);
+    let shown = tools.filter((tool) => {
+        if (category && tool.category !== category) return false;
+        if (words.length === 0) return true;
+        const text = [tool.name, tool.description, tool.category, tool.platform, tool.price]
+            .map((v) => String(v || "")).join(" ").toLowerCase();
+        return words.every((w) => text.includes(w));
+    });
+    if (sort === "name") {
+        shown = [...shown].sort((a, b) => String(a.name).localeCompare(String(b.name), "en", { sensitivity: "base" }));
+    } else if (sort === "free") {
+        // Stable sort keeps the featured order inside each group
+        shown = [...shown].sort((a, b) => Number(isFree(b)) - Number(isFree(a)));
+    }
+    return shown;
+};

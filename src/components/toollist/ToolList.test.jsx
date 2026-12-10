@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, fireEvent } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import axios from "axios";
 import ToolList from "./ToolList";
@@ -37,4 +37,26 @@ test("skips malformed data from the server", async () => {
     renderList();
     expect(await screen.findByText("Tool 1")).toBeInTheDocument();
     expect(screen.queryByText("No id")).not.toBeInTheDocument();
+});
+
+test("searchable list filters as you type and can be cleared", async () => {
+    axios.get.mockResolvedValue({ data: [tool("1", "Coding and Technology"), tool("2", "Education and Research")] });
+    renderList({ searchable: true });
+    expect(await screen.findByText("Tool 1")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/search tools/i), { target: { value: "tool 2" } });
+    expect(screen.queryByText("Tool 1")).not.toBeInTheDocument();
+    expect(screen.getByText("Tool 2")).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/search tools/i), { target: { value: "zzz" } });
+    expect(screen.getByText(/no tools match/i)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: /clear search/i }));
+    expect(screen.getByText("Tool 1")).toBeInTheDocument();
+});
+
+test("category picker narrows the list", async () => {
+    axios.get.mockResolvedValue({ data: [tool("1", "Coding and Technology"), tool("2", "Education and Research")] });
+    renderList({ searchable: true });
+    await screen.findByText("Tool 1");
+    fireEvent.change(screen.getByLabelText(/category/i), { target: { value: "Education and Research" } });
+    expect(screen.queryByText("Tool 1")).not.toBeInTheDocument();
+    expect(screen.getByText("Tool 2")).toBeInTheDocument();
 });

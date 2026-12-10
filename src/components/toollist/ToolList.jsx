@@ -5,6 +5,7 @@ import ToolCard from "../toolcard/ToolCard";
 import ToolDialog from "../tooldialog/ToolDialog";
 import ToolForm from "../toolform/ToolForm";
 import DeleteToolDialog from "../deletetooldialog/DeleteToolDialog";
+import { categories, filterTools, sortOptions } from "../../lib/tools";
 
 import config from "../../config.json";
 
@@ -25,6 +26,11 @@ const ToolList = (props) => {
     // Tool being edited or deleted (null = none)
     const [editing, setEditing] = useState(null);
     const [deleting, setDeleting] = useState(null);
+
+    // Search, category and sort (only when the list is searchable)
+    const [query, setQuery] = useState("");
+    const [pickCategory, setPickCategory] = useState("");
+    const [sort, setSort] = useState("featured");
 
     // Bumping this number loads the tools again (Try again button)
     const [attempt, setAttempt] = useState(0);
@@ -79,6 +85,12 @@ const ToolList = (props) => {
         shown = shown.filter((tool) => tool.category === props.category);
     }
 
+    // Search box, category picker and sort (AI Directory page)
+    const filtering = props.searchable && (query.trim() || pickCategory);
+    if (props.searchable) {
+        shown = filterTools(shown, { query, category: pickCategory, sort });
+    }
+
     // Only the first few (if given)
     if (props.limit) {
         shown = shown.slice(0, props.limit);
@@ -109,7 +121,7 @@ const ToolList = (props) => {
     }
 
     // Empty category
-    if (shown.length === 0 && !props.canAdd) {
+    if (shown.length === 0 && !props.canAdd && !props.searchable) {
         return (
             <div className="tool-list-message k-empty">
                 <div className="k-empty__icon" aria-hidden="true">✦</div>
@@ -121,6 +133,45 @@ const ToolList = (props) => {
 
     return (
         <>
+            {props.searchable && (
+                <div className="tool-filters" role="search">
+                    <label className="tool-filters__search">
+                        <span className="tool-filters__label">Search tools</span>
+                        <input
+                            type="search"
+                            value={query}
+                            maxLength={80}
+                            placeholder="Try “quiz”, “free” or “web”"
+                            onChange={(e) => setQuery(e.target.value)} />
+                    </label>
+                    <label>
+                        <span className="tool-filters__label">Category</span>
+                        <select value={pickCategory} onChange={(e) => setPickCategory(e.target.value)}>
+                            <option value="">All categories</option>
+                            {categories.map((c) => <option key={c} value={c}>{c}</option>)}
+                        </select>
+                    </label>
+                    <label>
+                        <span className="tool-filters__label">Sort by</span>
+                        <select value={sort} onChange={(e) => setSort(e.target.value)}>
+                            {sortOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                        </select>
+                    </label>
+                    <p className="tool-filters__count" role="status">
+                        {shown.length} {shown.length === 1 ? "tool" : "tools"}{filtering ? " match" : ""}
+                    </p>
+                </div>
+            )}
+
+            {filtering && shown.length === 0 && (
+                <div className="tool-list-message k-empty">
+                    <div className="k-empty__icon" aria-hidden="true">⌕</div>
+                    <p className="k-empty__title">No tools match</p>
+                    <p>Try another word or pick “All categories”.</p>
+                    <button type="button" className="btn btn-secondary" onClick={() => { setQuery(""); setPickCategory(""); }}>Clear search</button>
+                </div>
+            )}
+
             {shown.map((tool) => (
                 <ToolCard
                     key={tool._id}
