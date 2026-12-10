@@ -1,7 +1,7 @@
 {
   "files": {
-    "main.css": "/k-ai/static/css/main.a8d60edb.css",
-    "main.js": "/k-ai/static/js/main.a5852a52.js",
+    "main.css": "/k-ai/static/css/main.43be230a.css",
+    "main.js": "/k-ai/static/js/main.cb15c209.js",
     "static/js/4.4c686f67.chunk.js": "/k-ai/static/js/4.4c686f67.chunk.js",
     "static/js/360.cf3607d0.chunk.js": "/k-ai/static/js/360.cf3607d0.chunk.js",
     "static/js/521.16bc19e7.chunk.js": "/k-ai/static/js/521.16bc19e7.chunk.js",
@@ -11,7 +11,7 @@
     "index.html": "/k-ai/index.html"
   },
   "entrypoints": [
-    "static/css/main.a8d60edb.css",
-    "static/js/main.a5852a52.js"
+    "static/css/main.43be230a.css",
+    "static/js/main.cb15c209.js"
   ]
 }
