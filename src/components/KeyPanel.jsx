@@ -40,7 +40,7 @@ const KeyPanel = ({ apiKey, setApiKey, claudeOn, setClaudeOn, onClose }) => {
                     <p className="kai-muted">Your key goes only to api.anthropic.com and is billed to your Anthropic account. It is kept for this tab only unless you tick "Remember".</p>
                 </div>
                 {apiKey ? (
-                    <div className="kai-keypanel__state">
+                    <div className="kai-keypanel__state kai-glass">
                         <p><strong>Key added</strong> {isKeyRemembered() ? "(remembered on this device)" : "(this tab only)"}.</p>
                         <label className="kai-switch">
                             <input type="checkbox" checked={claudeOn} onChange={(event) => setClaudeOn(event.target.checked)} />
@@ -52,7 +52,7 @@ const KeyPanel = ({ apiKey, setApiKey, claudeOn, setClaudeOn, onClose }) => {
                         </div>
                     </div>
                 ) : (
-                    <form className="kai-keypanel__form" onSubmit={save}>
+                    <form className="kai-keypanel__form kai-glass" onSubmit={save}>
                         <label htmlFor="kai-key">Anthropic API key</label>
                         <input id="kai-key" type="password" autoComplete="off" spellCheck="false" value={keyInput}
                             placeholder="sk-ant-…" onChange={(event) => setKeyInput(event.target.value)} />

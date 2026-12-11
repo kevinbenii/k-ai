@@ -39,7 +39,8 @@ const Layout = () => {
                     <div className="kai-header__inner">
                         <Brand />
                         <nav className="kai-nav" aria-label="K·AI">
-                            <NavLink to="/" end>Ask</NavLink>
+                            <NavLink to="/" end>Home</NavLink>
+                            <NavLink to="/ask">Ask</NavLink>
                             <NavLink to="/catalog">Catalog</NavLink>
                             <NavLink to="/compare">Compare</NavLink>
                             <NavLink to="/method">Method</NavLink>

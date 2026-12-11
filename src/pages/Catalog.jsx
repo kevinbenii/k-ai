@@ -46,7 +46,7 @@ const Catalog = () => {
             {shown.length ? (
                 <div className="kai-cards">{shown.map((tool) => <ToolCard key={tool.id} tool={tool} />)}</div>
             ) : (
-                <div className="kai-empty">
+                <div className="kai-empty kai-glass">
                     <p>No tools match. Try another word or clear the filters.</p>
                     <button type="button" className="kai-btn" onClick={() => { setQuery(""); setCategory(""); setPricing(""); }}>Clear filters</button>
                 </div>

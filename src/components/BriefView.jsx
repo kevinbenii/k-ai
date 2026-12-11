@@ -21,7 +21,7 @@ const BriefView = ({ turn, index, onAsk }) => {
     const grounding = useClaude ? claude.grounding : brief.grounding;
 
     return (
-        <article className="kai-brief" aria-labelledby={`${scope}-q`}>
+        <article className="kai-brief kai-glass" aria-labelledby={`${scope}-q`}>
             <header className="kai-brief__head">
                 <p className="kai-brief__meta">
                     <span className="kai-chip">{INTENT_LABEL[brief.intent]}</span>

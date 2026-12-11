@@ -32,7 +32,7 @@ const Method = () => {
 
             <ol className="kai-steps">
                 {STEPS.map(([title, text], i) => (
-                    <li key={title}><span className="kai-steps__n">{i + 1}</span><div><h2 className="kai-h3">{title}</h2><p>{text}</p></div></li>
+                    <li key={title} className="kai-glass"><span className="kai-steps__n">{i + 1}</span><div><h2 className="kai-h3">{title}</h2><p>{text}</p></div></li>
                 ))}
             </ol>
 
@@ -47,10 +47,10 @@ const Method = () => {
                     ))}
                 </div>
                 <dl className="kai-stats">
-                    <div><dt>Core set: top-1</dt><dd className="num">{result.core.hit1}%</dd><span>{result.core.questions} questions</span></div>
-                    <div><dt>Core set: top-3</dt><dd className="num">{result.core.hit3}%</dd><span>MRR {result.core.mrr}</span></div>
-                    <div><dt>Hard set: top-3</dt><dd className="num">{result.hard.hit3}%</dd><span>{result.hard.questions} questions, MRR {result.hard.mrr}</span></div>
-                    <div><dt>Time for all</dt><dd className="num">{result.ms} ms</dd><span>in this browser</span></div>
+                    <div className="kai-glass"><dt>Core set: top-1</dt><dd className="num">{result.core.hit1}%</dd><span>{result.core.questions} questions</span></div>
+                    <div className="kai-glass"><dt>Core set: top-3</dt><dd className="num">{result.core.hit3}%</dd><span>MRR {result.core.mrr}</span></div>
+                    <div className="kai-glass"><dt>Hard set: top-3</dt><dd className="num">{result.hard.hit3}%</dd><span>{result.hard.questions} questions, MRR {result.hard.mrr}</span></div>
+                    <div className="kai-glass"><dt>Time for all</dt><dd className="num">{result.ms} ms</dd><span>in this browser</span></div>
                 </dl>
                 <details className="kai-details">
                     <summary>See every question and the top 3 results</summary>
@@ -73,7 +73,7 @@ const Method = () => {
             </section>
 
             <section className="kai-section kai-two">
-                <div className="kai-panel">
+                <div className="kai-panel kai-glass">
                     <h2 className="kai-h3">Privacy</h2>
                     <ul className="kai-points">
                         <li>No accounts, cookies, analytics or server. Local answers never leave your browser.</li>
@@ -81,7 +81,7 @@ const Method = () => {
                         <li>In Claude mode, your question and the matching catalog cards go to Anthropic with your own key, which stays in your browser.</li>
                     </ul>
                 </div>
-                <div className="kai-panel">
+                <div className="kai-panel kai-glass">
                     <h2 className="kai-h3">Limits</h2>
                     <ul className="kai-points">
                         <li>The catalog is small and hand-made, so it can miss tools and its facts can go out of date. Confirm on the official site.</li>

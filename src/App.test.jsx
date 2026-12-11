@@ -11,7 +11,24 @@ test("home page has the ask box, field guides and portfolio chrome", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/brief with receipts/);
     expect(screen.getByRole("search")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Field guides" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /four points of view/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Benchmarked/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Start asking/ })).toHaveAttribute("href", "#/ask");
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
+});
+
+test("the ask page is a focused command page", () => {
+    window.location.hash = "#/ask";
+    render(<App />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/AI tool for/);
+    expect(screen.getByRole("search")).toBeInTheDocument();
+});
+
+test("a lens card asks its example question through that lens", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: /Open source speech to text I can run locally/ }));
+    expect(window.location.hash).toMatch(/lens=builder/);
+    expect(screen.getByText("Builder lens")).toBeInTheDocument();
 });
 
 test("asking a question shows a cited brief, and a follow-up narrows it", () => {

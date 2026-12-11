@@ -11,7 +11,7 @@ export const categoryKey = (category) => category.toLowerCase().replace(/[^a-z]+
 
 // Catalog card
 const ToolCard = ({ tool }) => (
-    <article className="kai-card">
+    <article className="kai-card kai-glass">
         <header>
             <Monogram tool={tool} />
             <div>

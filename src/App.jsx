@@ -1,5 +1,6 @@
 import { HashRouter, Routes, Route } from "react-router-dom";
 import Layout from "./Layout";
+import Home from "./pages/Home";
 import Ask from "./pages/Ask";
 import Brief from "./pages/Brief";
 import Catalog from "./pages/Catalog";
@@ -13,7 +14,8 @@ const App = () => (
     <HashRouter>
         <Routes>
             <Route path="/" element={<Layout />}>
-                <Route index element={<Ask />} />
+                <Route index element={<Home />} />
+                <Route path="ask" element={<Ask />} />
                 <Route path="brief" element={<Brief />} />
                 <Route path="catalog" element={<Catalog />} />
                 <Route path="tool/:id" element={<ToolPage />} />
