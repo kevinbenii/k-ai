@@ -1,6 +1,6 @@
 // K·AI retrieval: a small BM25 search over the catalog, plus a question parser.
 // Runs entirely in the browser, so the no-key experience needs no server and no AI model.
-import catalog from "../data/catalog";
+import catalog from "@/data/catalog";
 
 export const MAX_QUERY = 300;
 

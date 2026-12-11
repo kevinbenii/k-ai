@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import ToolCard from "../components/ToolCard";
-import catalog, { CATEGORIES, PRICING, CHECKED } from "../data/catalog";
-import { search } from "../lib/search";
+import ToolCard from "@/features/catalog/ToolCard";
+import catalog, { CATEGORIES, PRICING, CHECKED } from "@/data/catalog";
+import { search } from "@/lib/search";
 
 const Catalog = () => {
     const [query, setQuery] = useState("");
@@ -46,7 +46,7 @@ const Catalog = () => {
             {shown.length ? (
                 <div className="kai-cards">{shown.map((tool) => <ToolCard key={tool.id} tool={tool} />)}</div>
             ) : (
-                <div className="kai-empty">
+                <div className="kai-empty kai-glass">
                     <p>No tools match. Try another word or clear the filters.</p>
                     <button type="button" className="kai-btn" onClick={() => { setQuery(""); setCategory(""); setPricing(""); }}>Clear filters</button>
                 </div>

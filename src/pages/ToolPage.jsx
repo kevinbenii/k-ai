@@ -1,10 +1,10 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { toolById, PRICING, CHECKED } from "../data/catalog";
-import { similarTools } from "../lib/search";
-import { briefPath } from "../components/AskBox";
-import ToolCard, { Monogram } from "../components/ToolCard";
-import Icon from "../components/Icons";
-import NotFound from "./NotFound";
+import { toolById, PRICING, CHECKED } from "@/data/catalog";
+import { similarTools } from "@/lib/search";
+import { briefPath } from "@/features/ask/AskBox";
+import ToolCard, { Monogram } from "@/features/catalog/ToolCard";
+import Icon from "@/components/ui/Icon";
+import NotFound from "@/pages/NotFound";
 
 const ToolPage = () => {
     const { id } = useParams();
@@ -26,14 +26,14 @@ const ToolPage = () => {
                 <a className="kai-btn kai-btn--primary" href={tool.url} target="_blank" rel="noopener noreferrer">Official site <Icon name="external" /><span className="kb-sr"> (opens in a new tab)</span></a>
             </header>
             <div className="kai-tool__grid">
-                <section className="kai-panel">
+                <section className="kai-panel kai-glass">
                     <p className="kai-tool__sum">{tool.summary}</p>
                     <h2 className="kai-h3">Best for</h2>
                     <ul className="kai-points">{tool.goodFor.map((g) => <li key={g}>{g}</li>)}</ul>
                     <h2 className="kai-h3">Watch out</h2>
                     <p>{tool.watchOut}</p>
                 </section>
-                <aside className="kai-panel">
+                <aside className="kai-panel kai-glass">
                     <dl className="kai-facts">
                         <div><dt>Cost</dt><dd><span className={`kai-price kai-price--${tool.pricing}`}>{PRICING[tool.pricing]}</span></dd></div>
                         <div><dt>Runs on</dt><dd>{tool.access.join(", ")}</dd></div>

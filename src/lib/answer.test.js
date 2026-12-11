@@ -1,5 +1,5 @@
-import { answerLocally } from "./answer";
-import { evaluate } from "./evaluate";
+import { answerLocally } from "@/lib/answer";
+import { evaluate } from "@/lib/evaluate";
 
 const citesInRange = (brief) => {
     const all = [brief.bottomLine, ...brief.points, ...brief.watchOuts];

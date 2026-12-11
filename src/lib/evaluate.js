@@ -1,6 +1,6 @@
 // Scores local retrieval on the benchmark: hit@1, hit@3 and mean reciprocal rank (MRR).
-import evalset from "../data/evalset";
-import { search, safeLens } from "./search";
+import evalset from "@/data/evalset";
+import { search, safeLens } from "@/lib/search";
 
 const score = (rows) => {
     const count = rows.length || 1;

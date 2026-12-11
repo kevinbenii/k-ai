@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { PRICING } from "../data/catalog";
+import { PRICING } from "@/data/catalog";
 
 const Yes = ({ on, label }) => (
     <span className={`kai-yn ${on ? "is-yes" : "is-no"}`}>{on ? "Yes" : "No"}<span className="kb-sr"> {label}</span></span>

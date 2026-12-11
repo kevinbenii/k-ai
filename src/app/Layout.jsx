@@ -1,13 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
-import { KbBar, KbFooter } from "./kb/KbChrome.jsx";
-import Brand from "./components/Brand";
-import Weave from "./components/Weave";
-import KeyPanel from "./components/KeyPanel";
-import Icon from "./components/Icons";
-import { KeyContext } from "./lib/keyContext";
-import { loadKey } from "./lib/ai";
-import { loadClaudeOn, saveClaudeOn } from "./lib/thread";
+import { KbBar, KbFooter } from "@/kb/KbChrome.jsx";
+import Brand from "@/components/brand/Brand";
+import Weave from "@/components/brand/Weave";
+import KeyPanel from "@/features/claude/KeyPanel";
+import Icon from "@/components/ui/Icon";
+import Button from "@/components/ui/Button";
+import { KeyContext } from "@/lib/keyContext";
+import { loadKey } from "@/lib/ai";
+import { loadClaudeOn, saveClaudeOn } from "@/lib/thread";
 
 const LEGAL = "https://github.com/kevinbenii/k-ai/blob/main/LEGAL.md";
 
@@ -39,16 +40,20 @@ const Layout = () => {
                     <div className="kai-header__inner">
                         <Brand />
                         <nav className="kai-nav" aria-label="K·AI">
-                            <NavLink to="/" end>Ask</NavLink>
+                            <NavLink to="/" end>Home</NavLink>
+                            <NavLink to="/ask">Ask</NavLink>
                             <NavLink to="/catalog">Catalog</NavLink>
                             <NavLink to="/compare">Compare</NavLink>
                             <NavLink to="/method">Method</NavLink>
                         </nav>
-                        <button type="button" className={`kai-mode${claudeActive ? " is-on" : ""}`} aria-expanded={panelOpen}
-                            onClick={() => setPanelOpen(!panelOpen)}>
-                            <Icon name={claudeActive ? "spark" : "key"} />
-                            <span>{claudeActive ? "Claude mode on" : "Local mode"}</span>
-                        </button>
+                        <div className="kai-header__actions">
+                            <button type="button" className={`kai-mode${claudeActive ? " is-on" : ""}`} aria-expanded={panelOpen}
+                                onClick={() => setPanelOpen(!panelOpen)}>
+                                <Icon name={claudeActive ? "spark" : "key"} />
+                                <span>{claudeActive ? "Claude mode on" : "Local mode"}</span>
+                            </button>
+                            <Button to="/ask" variant="primary" size="sm" className="kai-header__ask">Ask K·AI</Button>
+                        </div>
                     </div>
                     <Weave />
                 </header>

@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { PRICING } from "../data/catalog";
+import { PRICING } from "@/data/catalog";
 
 export const Monogram = ({ tool, small = false }) => (
     <span className={`kai-mono kai-mono--${categoryKey(tool.category)}${small ? " kai-mono--sm" : ""}`} aria-hidden="true">
@@ -11,7 +11,7 @@ export const categoryKey = (category) => category.toLowerCase().replace(/[^a-z]+
 
 // Catalog card
 const ToolCard = ({ tool }) => (
-    <article className="kai-card">
+    <article className="kai-card kai-glass">
         <header>
             <Monogram tool={tool} />
             <div>

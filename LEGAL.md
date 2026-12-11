@@ -31,7 +31,7 @@ Shipped in the website (all permissive, commercial use allowed with attribution)
 | Inter typeface (self-hosted, `src/kb/fonts/OFL-Inter.txt`) | SIL Open Font License 1.1 |
 | GitHub mark (Octicons) | MIT |
 
-Build and test tools (not shipped): react-scripts, Testing Library, gh-pages (MIT).
+Build and test tools (not shipped): Vite, Vitest, ESLint, jsdom, Testing Library (MIT).
 
 ## Content
 Catalog text, icons, the K·AI mark and the woven band were written or drawn for this site.

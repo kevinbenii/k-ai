@@ -10,7 +10,7 @@ It works with no key, no sign-up and no server: retrieval and answer writing run
 
 **Live demo:** https://kevinbenii.github.io/k-ai/
 
-![K·AI home: ask box, lens picker and a live sample brief](docs/home.webp)
+![K·AI home: hero with the ask box and quick asks](docs/home.webp)
 
 ![A brief with numbered citations, decision matrix and receipts](docs/brief.webp)
 
@@ -20,6 +20,8 @@ It works with no key, no sign-up and no server: retrieval and answer writing run
 - **Lenses.** Student, Builder, Analyst or Strategist reorder results for the reader's goal (free first, APIs and open source, data tools, team cost and risk). A lens never hides a tool.
 - **Follow-ups that remember.** "Which of these are free?" or "compare the top two" works on the previous answer.
 - **Field guides** from real problems: hurricane readiness, home care scheduling, small online stores, Twi and English, sales practice and CIS coursework, each linked to a related portfolio project.
+- **A real home page.** A landing page explains the pipeline, the four lenses, the field guides and the live benchmark; `/ask` is a focused command page.
+- **Studio look.** A calm near-black canvas, crisp Inter type, one restrained brand gradient, a live product preview and an interactive lens demo, all self-hosted (no external fonts or CDNs). Motion turns off for reduced-motion users.
 - **Auditable.** The Method page explains the pipeline and runs the benchmark live in the browser.
 
 ## Results
@@ -50,8 +52,11 @@ question ─► parse ─► retrieve ─► lens ─► compose brief ─► (o
 | Brief composer (local, no model) | `src/lib/answer.js` |
 | Claude mode: prompt, schema, grounding check, key storage | `src/lib/ai.js` |
 | Benchmark | `src/data/evalset.js`, `src/lib/evaluate.js` |
-| Pages | `src/pages/` (Ask, Brief, Catalog, Tool, Compare, Method) |
-| Design | `src/app.css` on the shared kb design system (`src/kb/`) |
+| App shell and routes | `src/app/` |
+| Features: ask box and lenses, brief view, catalog card, Claude key panel | `src/features/` |
+| Shared UI (button, section, icons, brand) | `src/components/` |
+| Pages | `src/pages/` (Home and its sections in `home/`, Ask, Brief, Catalog, Tool, Compare, Method) |
+| Design | `src/styles/` (tokens, layout, components, pages) on the shared kb design system (`src/kb/`) |
 
 ## Tech stack
 | Layer | Tools |
@@ -59,13 +64,14 @@ question ─► parse ─► retrieve ─► lens ─► compose brief ─► (o
 | Front end | React 19, React Router 7 (hash routing for GitHub Pages) |
 | Search | Hand-written BM25 with field weights, synonyms and light stemming (no dependencies) |
 | AI (optional) | Claude (`claude-opus-5-5`) through the official Anthropic SDK, structured JSON output, visitor's own key |
-| Quality | Jest + React Testing Library, ESLint, GitHub Actions CI, Dependabot |
+| Build | Vite 8 |
+| Quality | Vitest + React Testing Library, ESLint 10, GitHub Actions CI, Dependabot |
 | Hosting | GitHub Pages, deployed automatically from `main` |
 
 ## Run locally
 ```bash
 npm ci
-npm start        # http://localhost:3000/k-ai
+npm run dev      # http://localhost:5173/k-ai/
 npm test         # unit, benchmark and page tests
 npm run build    # production build in build/
 ```
@@ -81,7 +87,6 @@ Node 22 is recommended. To try Claude mode, press **Local mode** in the header a
 ## Roadmap
 - Embedding search or Claude query rewriting to lift the hard-set score.
 - A review workflow so the catalog can be updated without a code change.
-- Move from Create React App to Vite.
 
 ## Legal
 - Code: all rights reserved, see [LICENSE](LICENSE).

@@ -1,6 +1,6 @@
 import { useSearchParams, Link } from "react-router-dom";
-import catalog, { toolById } from "../data/catalog";
-import Matrix from "../components/Matrix";
+import catalog, { toolById } from "@/data/catalog";
+import Matrix from "@/features/brief/Matrix";
 
 const SLOTS = 3;
 const DEFAULT = ["otter", "whisper", "descript"];
@@ -39,7 +39,7 @@ const Compare = () => {
             <Matrix rows={tools.map((tool) => ({ tool, fit: 100 }))} showFit={false} caption="Comparison" />
             <div className="kai-compare">
                 {tools.map((tool) => (
-                    <section key={tool.id} className="kai-panel">
+                    <section key={tool.id} className="kai-panel kai-glass">
                         <h2 className="kai-h3"><Link to={`/tool/${tool.id}`}>{tool.name}</Link></h2>
                         <p>{tool.summary}</p>
                         <p className="kai-muted"><strong>Best for:</strong> {tool.goodFor.join(", ")}.</p>

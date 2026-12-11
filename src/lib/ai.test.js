@@ -1,5 +1,6 @@
-import { isValidKey, saveKey, loadKey, forgetKey, isKeyRemembered, buildUserMessage, buildSystem, cleanAnswer, parseResponse, friendlyError, askClaude } from "./ai";
-import { answerLocally } from "./answer";
+import { vi } from "vitest";
+import { isValidKey, saveKey, loadKey, forgetKey, isKeyRemembered, buildUserMessage, buildSystem, cleanAnswer, parseResponse, friendlyError, askClaude } from "@/lib/ai";
+import { answerLocally } from "@/lib/answer";
 
 const fakeKey = "sk-ant-" + "a".repeat(40);
 const brief = answerLocally("translate Twi to English", { lens: "builder" });
@@ -90,7 +91,7 @@ describe("errors", () => {
 
 describe("askClaude", () => {
     test("sends a schema-constrained, grounded request with the visitor's key", async () => {
-        const create = jest.fn().mockResolvedValue({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(good) }] });
+        const create = vi.fn().mockResolvedValue({ stop_reason: "end_turn", content: [{ type: "text", text: JSON.stringify(good) }] });
         const options = [];
         class FakeSdk { constructor(opts) { options.push(opts); this.beta = { messages: { create } }; } }
         Object.assign(FakeSdk, { APIError: class extends Error {} });

@@ -12,9 +12,8 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: "22", cache: npm }
       - run: npm ci
-      - run: npx eslint src --ext .js,.jsx --max-warnings 0
-      - run: npm test -- --watchAll=false
-        env: { CI: "true" }
+      - run: npm run lint
+      - run: npm test
       - run: npm run build   # also adds the CSP and checks: no source maps, no inline scripts, no secrets
 
   security:

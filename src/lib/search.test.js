@@ -1,5 +1,5 @@
-import catalog, { CATEGORIES, PRICING } from "../data/catalog";
-import { tokenize, findNamedTools, findConstraints, parseQuestion, search, similarTools, LENS_IDS, safeLens, MAX_QUERY } from "./search";
+import catalog, { CATEGORIES, PRICING } from "@/data/catalog";
+import { tokenize, findNamedTools, findConstraints, parseQuestion, search, similarTools, LENS_IDS, safeLens, MAX_QUERY } from "@/lib/search";
 
 describe("catalog", () => {
     test("every card is complete, unique and links to an https official site", () => {

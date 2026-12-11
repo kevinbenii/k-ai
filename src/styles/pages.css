@@ -1,0 +1,57 @@
+/* ---------- Ask page ---------- */
+.kai-askpage { padding-top: clamp(24px, 6vw, 72px); max-width: 820px; margin: 0 auto; text-align: center; }
+.kai-askpage .kai-ask { text-align: left; }
+.kai-askpage .kai-lede { margin-left: auto; margin-right: auto; }
+.kai-recent { list-style: none; padding: 0; margin: var(--kb-s3) 0 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.kai-recent a { display: inline-block; padding: 7px 13px; border-radius: 999px; border: 1px solid var(--kb-line); text-decoration: none; font-size: 14px; color: var(--kb-ink-2) !important; }
+.kai-recent a:hover { border-color: var(--kb-line-strong); color: #fff !important; }
+
+/* ---------- Catalog, tool, compare, method ---------- */
+.kai-filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: var(--kb-s3); margin-bottom: var(--kb-s4); }
+.kai-count { margin: 0 0 var(--kb-s3); font-size: 13px; color: var(--kb-faint); }
+.kai-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 14px; }
+.kai-empty { text-align: center; padding: var(--kb-s7) var(--kb-s5); display: grid; gap: var(--kb-s3); justify-items: center; }
+.kai-empty .kai-ask { width: min(100%, 720px); text-align: left; }
+.kai-crumbs { font-size: 13px; color: var(--kb-faint); margin: 0 0 var(--kb-s3); }
+.kai-tool__head { display: flex; align-items: center; gap: var(--kb-s4); flex-wrap: wrap; margin-bottom: var(--kb-s6); }
+.kai-tool__head .kai-mono { width: 64px; height: 64px; font-size: 21px; border-radius: 16px; }
+.kai-tool__head .kai-btn { margin-left: auto; }
+.kai-tool__head .kai-h1 { margin: 0; }
+.kai-tool__grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+.kai-tool__sum { font-size: 1.125rem; margin: 0; color: #fafafa !important; line-height: 1.6; }
+.kai-facts { margin: 0; display: grid; }
+.kai-facts div { display: flex; justify-content: space-between; gap: var(--kb-s3); padding: 11px 0; border-bottom: 1px solid var(--kb-line); }
+.kai-facts dt { color: var(--kb-muted); font-weight: 500; font-size: 14px; }
+.kai-facts dd { margin: 0; text-align: right; font-weight: 550; color: #fafafa; }
+.kai-compare { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; margin-top: var(--kb-s5); }
+.kai-compare .kai-h3 { margin-top: 0; font-size: 1.125rem; text-transform: none; letter-spacing: -.01em; color: #fafafa; }
+.kai-compare .kai-h3 a { color: #fafafa !important; }
+.kai-steps--method { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.kai-method-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+.kai-method-steps li { padding: var(--kb-s5); display: grid; gap: 8px; align-content: start; }
+.kai-method-steps .kai-h3 { margin: 0; color: #fafafa; font-size: 1rem; text-transform: none; letter-spacing: -.01em; }
+.kai-method-steps p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--kb-muted); }
+.kai-method-steps__n { font-family: var(--kai-mono); font-size: 12px; color: var(--kb-accent-strong); }
+.kai-method-steps li:last-child .kai-method-steps__n { color: var(--kai-gold); }
+.kai-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 0; }
+.kai-stats > div { padding: var(--kb-s5); display: flex; flex-direction: column; gap: 6px; }
+.kai-stats dt { font-size: 13px; font-weight: 550; color: var(--kb-muted); }
+.kai-stats dd { margin: 0; font-size: 2.25rem; font-weight: 650; letter-spacing: -.04em; color: #fafafa; }
+.kai-stats a, .kai-stats span { font-size: 13px; color: var(--kb-faint); }
+.kai-bench__lens { margin-bottom: var(--kb-s4); }
+.kai-details { margin-top: var(--kb-s5); }
+.kai-details summary { cursor: pointer; font-weight: 550; color: var(--kb-accent-strong); margin-bottom: var(--kb-s3); }
+.kai-two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+@media (max-width: 1000px) {
+  .kai-tool__grid, .kai-two, .kai-keypanel__inner { grid-template-columns: minmax(0, 1fr); }
+  .kai-method-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kai-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .kai-wrap, .kai-header__inner { padding-left: var(--kb-s4); padding-right: var(--kb-s4); }
+  .kai-method-steps, .kai-filters { grid-template-columns: minmax(0, 1fr); }
+  .kai-tool__head .kai-btn { margin-left: 0; }
+  .kai-ask__count { display: none; }
+  .kai-ask__bar .kai-btn { margin-left: auto; }
+}

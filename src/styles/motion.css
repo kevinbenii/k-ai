@@ -1,0 +1,9 @@
+/* Motion off for people who ask for it */
+@media (prefers-reduced-motion: reduce) {
+  .kai *, .kai *::before, .kai *::after { animation: none !important; transition: none !important; }
+}
+/* Windows high contrast: keep edges visible */
+@media (forced-colors: active) {
+  .kai-glass, .kai-ask, .kai-card, .kai-matrix, .kai-receipts, .kai-tile, .kai-guide, .kai-window, .kai-cta { border: 1px solid CanvasText; }
+  .kai-display__soft, .kai-grad { color: CanvasText; background: none; }
+}
