@@ -5,7 +5,7 @@ import Brand from "@/components/brand/Brand";
 import Weave from "@/components/brand/Weave";
 import KeyPanel from "@/features/claude/KeyPanel";
 import Icon from "@/components/ui/Icon";
-import Button from "@/components/ui/Button";
+import NavSearch from "@/components/brand/NavSearch";
 import { KeyContext } from "@/lib/keyContext";
 import { loadKey } from "@/lib/ai";
 import { loadClaudeOn, saveClaudeOn } from "@/lib/thread";
@@ -41,7 +41,7 @@ const Layout = () => {
                         <Brand />
                         <nav className="kai-nav" aria-label="K·AI">
                             <NavLink to="/" end>Home</NavLink>
-                            <NavLink to="/ask">Ask</NavLink>
+                            <NavLink to="/assistant">Nyansa</NavLink>
                             <NavLink to="/catalog">Catalog</NavLink>
                             <NavLink to="/compare">Compare</NavLink>
                             <NavLink to="/method">Method</NavLink>
@@ -52,7 +52,7 @@ const Layout = () => {
                                 <Icon name={claudeActive ? "spark" : "key"} />
                                 <span>{claudeActive ? "Claude mode on" : "Local mode"}</span>
                             </button>
-                            <Button to="/ask" variant="primary" size="sm" className="kai-header__ask">Ask K·AI</Button>
+                            <NavSearch />
                         </div>
                     </div>
                     <Weave />

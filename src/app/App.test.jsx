@@ -8,12 +8,14 @@ beforeEach(() => {
 
 test("home page has the ask box, field guides and portfolio chrome", () => {
     render(<App />);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/brief with receipts/);
-    expect(screen.getByRole("search")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/with receipts/);
+    expect(screen.getAllByRole("search").length).toBeGreaterThan(1);   // header pill + hero ask box
+    expect(screen.getByRole("heading", { name: /assistant that answers/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Frequently asked/ })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Field guides" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Answers you can check/ })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Benchmarked/ })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Start asking/ })).toHaveAttribute("href", "#/ask");
+    expect(screen.getAllByRole("link", { name: /Talk to Nyansa/ })[0]).toHaveAttribute("href", "#/assistant");
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
 });
 
@@ -21,7 +23,7 @@ test("the ask page is a focused command page", () => {
     window.location.hash = "#/ask";
     render(<App />);
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/AI tool for/);
-    expect(screen.getByRole("search")).toBeInTheDocument();
+    expect(screen.getAllByRole("search").length).toBeGreaterThan(0);
 });
 
 test("the lens demo re-ranks the same question live", () => {
@@ -102,4 +104,40 @@ test("unknown pages and tools show a friendly not-found page", () => {
     window.location.hash = "#/tool/not-a-tool";
     render(<App />);
     expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument();
+});
+
+test("the header search goes straight to a brief", () => {
+    render(<App />);
+    fireEvent.change(screen.getByLabelText("Search AI tools"), { target: { value: "make slides" } });
+    fireEvent.submit(screen.getByRole("search", { name: "Quick search" }));
+    expect(window.location.hash).toMatch(/^#\/brief\?q=make\+slides/);
+});
+
+test("Nyansa greets, answers with sources and remembers the thread", () => {
+    window.location.hash = "#/assistant";
+    render(<App />);
+    expect(screen.getByRole("heading", { level: 1, name: "Nyansa" })).toBeInTheDocument();
+    expect(screen.getByText(/I'm Nyansa, K·AI's assistant/)).toBeInTheDocument();
+
+    const input = screen.getByLabelText("Message Nyansa");
+    fireEvent.change(input, { target: { value: "design images for marketing" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(screen.getAllByRole("link", { name: /^Source 1: / }).length).toBeGreaterThan(0);
+    expect(screen.getByRole("list", { name: "Shortlist" })).toBeInTheDocument();
+    expect(window.sessionStorage.getItem("kai-nyansa")).toMatch(/design images/);
+
+    fireEvent.change(input, { target: { value: "which of these are free?" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(screen.getAllByRole("list", { name: "Shortlist" })).toHaveLength(2);
+
+    fireEvent.change(input, { target: { value: "start over" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(screen.getByText(/Fresh start/)).toBeInTheDocument();
+    expect(screen.queryAllByRole("list", { name: "Shortlist" })).toHaveLength(0);
+});
+
+test("voice controls only appear where the browser supports them", () => {
+    window.location.hash = "#/assistant";
+    render(<App />);
+    expect(screen.queryByRole("button", { name: "Speak your question" })).toBeNull();   // jsdom has no speech recognition
 });

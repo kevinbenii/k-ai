@@ -1,29 +1,30 @@
 /*
- * K·AI "Studio" theme on the kb design system.
- * Neutral near-black canvas, one restrained brand gradient, crisp Inter type,
- * generous spacing. Text colours keep >= 4.5:1 on --kb-bg and --kb-surface.
+ * K·AI "Mono" theme on the kb design system.
+ * Black and white only, light geometric headings (Outfit, OFL), outlined pills,
+ * wireframe contour art drawn in a canvas. Text colours keep >= 4.5:1 on --kb-bg and --kb-surface.
  * No external fonts or images, so the strict CSP holds.
  */
 .kai {
-  --kb-ink: #f4f4f5;
-  --kb-ink-2: #d4d4d8;
-  --kb-muted: #a1a1aa;
-  --kb-faint: #85858f;
+  --kb-ink: #f5f5f5;
+  --kb-ink-2: #d4d4d4;
+  --kb-muted: #a3a3a3;
+  --kb-faint: #8a8a8a;
   --kb-line: rgba(255, 255, 255, .08);
   --kb-line-strong: rgba(255, 255, 255, .14);
-  --kb-bg: #09090b;
-  --kb-surface: #111113;
-  --kb-surface-2: #18181b;
-  --kb-accent: #8b8cf8;
-  --kb-accent-strong: #b9baff;
-  --kb-accent-soft: rgba(139, 140, 248, .12);
-  --kb-good: #4ade80;  --kb-good-soft: rgba(74, 222, 128, .10);
-  --kb-warn: #fbbf24;  --kb-warn-soft: rgba(251, 191, 36, .08);
-  --kb-bad: #fb7185;   --kb-bad-soft: rgba(251, 113, 133, .10);
-  --kb-info: #7dd3fc;  --kb-info-soft: rgba(125, 211, 252, .10);
+  --kb-bg: #050505;
+  --kb-surface: #0f0f0f;
+  --kb-surface-2: #171717;
+  --kb-accent: #e5e5e5;
+  --kb-accent-strong: #ffffff;
+  --kb-accent-soft: rgba(255, 255, 255, .08);
+  --kb-good: #e5e5e5;  --kb-good-soft: rgba(255, 255, 255, .08);
+  --kb-warn: #d4d4d4;  --kb-warn-soft: rgba(255, 255, 255, .04);
+  --kb-bad: #fca5a5;   --kb-bad-soft: rgba(252, 165, 165, .08);
+  --kb-info: #e5e5e5;  --kb-info-soft: rgba(255, 255, 255, .06);
 
-  --kai-gold: #f5c25b;
-  --kai-brand: linear-gradient(90deg, #a5b4fc 0%, #d8b4fe 48%, #fcd38d 100%);
+  --kai-gold: #e9d8a6;
+  --kai-brand: linear-gradient(180deg, #ffffff 0%, #8f8f8f 100%);
+  --kai-head: "Outfit Variable", var(--kb-font);
   --kai-radius: 16px;
   --kai-radius-lg: 22px;
   --kai-wrap: 1180px;
@@ -37,13 +38,13 @@
   font-feature-settings: "cv11", "ss01";
   -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
 }
-html, body { margin: 0; background: #09090b; }
+html, body { margin: 0; background: #050505; }
 
 .kai main { flex: 1; outline: none; }
 .kai a { color: var(--kb-accent-strong); text-underline-offset: 3px; }
 .kai a:hover { color: #fff; }
 .kai :focus-visible { outline: 2px solid var(--kb-accent); outline-offset: 3px; border-radius: 8px; }
-.kai ::selection { background: rgba(139, 140, 248, .35); color: #fff; }
+.kai ::selection { background: rgba(255, 255, 255, .35); color: #fff; }
 .kai .num { font-variant-numeric: tabular-nums; }
 
 .kai-wrap { max-width: var(--kai-wrap); margin: 0 auto; padding: 0 var(--kb-s5); }
@@ -55,12 +56,12 @@ html, body { margin: 0; background: #09090b; }
 .kai-glass { position: relative; background: linear-gradient(180deg, rgba(255, 255, 255, .035), rgba(255, 255, 255, .015)); border: 1px solid var(--kb-line); border-radius: var(--kai-radius); box-shadow: var(--kai-shadow); }
 
 /* ---------- Type ---------- */
-.kai-eyebrow { margin: 0 0 var(--kb-s3); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--kb-accent-strong); }
-.kai-display { margin: 0 0 var(--kb-s5); font-size: clamp(2.6rem, 1.5rem + 4.6vw, 4.9rem); line-height: 1.02; letter-spacing: -.045em; font-weight: 650; color: #fafafa; text-wrap: balance; }
+.kai-eyebrow { margin: 0 0 var(--kb-s3); font-family: var(--kai-head); font-size: 13px; font-weight: 400; letter-spacing: .14em; text-transform: uppercase; color: var(--kb-ink-2); }
+.kai-display { margin: 0 0 var(--kb-s5); font-size: clamp(2.6rem, 1.5rem + 4.6vw, 4.9rem); line-height: 1.02; letter-spacing: -.02em; font-weight: 300; font-family: var(--kai-head); color: #fafafa; text-wrap: balance; }
 .kai-display__soft, .kai-grad { background: var(--kai-brand); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .kai-lede { margin: 0 0 var(--kb-s6); font-size: clamp(1.0625rem, 1rem + .3vw, 1.25rem); line-height: 1.6; color: var(--kb-muted); max-width: 60ch; }
-.kai-h1 { margin: 0 0 var(--kb-s3); font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.25rem); letter-spacing: -.04em; line-height: 1.05; font-weight: 650; color: #fafafa; text-wrap: balance; }
-.kai-h2 { margin: 0; font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem); letter-spacing: -.035em; line-height: 1.08; font-weight: 650; color: #fafafa; text-wrap: balance; }
+.kai-h1 { margin: 0 0 var(--kb-s3); font-size: clamp(2.1rem, 1.5rem + 2.4vw, 3.25rem); letter-spacing: -.015em; line-height: 1.08; font-weight: 350; font-family: var(--kai-head); color: #fafafa; text-wrap: balance; }
+.kai-h2 { margin: 0; font-size: clamp(1.75rem, 1.25rem + 1.8vw, 2.75rem); letter-spacing: -.015em; line-height: 1.12; font-weight: 350; font-family: var(--kai-head); color: #fafafa; text-wrap: balance; }
 .kai-h3 { margin: var(--kb-s5) 0 var(--kb-s3); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--kb-muted); font-weight: 600; }
 .kai-pagehead { margin-bottom: var(--kb-s6); }
 .kai-pagehead .kai-lede { margin-bottom: 0; }
