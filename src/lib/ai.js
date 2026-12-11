@@ -1,7 +1,7 @@
 // Optional "Claude mode": the visitor's own Anthropic API key writes the brief's prose,
 // grounded on the same catalog cards local search found. The key never leaves the browser
 // except to go to api.anthropic.com. Without a key, K·AI answers locally (see answer.js).
-import { LENSES, safeLens } from "./search";
+import { LENSES, safeLens } from "@/lib/search";
 
 export const MODEL = "claude-opus-5-5";
 const KEY_NAME = "kai-anthropic-key";

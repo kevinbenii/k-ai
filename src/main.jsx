@@ -1,8 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import "./kb/kb.css";
-import "./app.css";
-import App from "./App";
+import "@/kb/kb.css";
+import "@/styles/index.css";
+import App from "@/app/App";
 
 const root = ReactDOM.createRoot(document.getElementById("root"));
 root.render(

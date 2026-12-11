@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { isValidKey, saveKey, forgetKey, isKeyRemembered, MODEL } from "../lib/ai";
-import Icon from "./Icons";
+import { isValidKey, saveKey, forgetKey, isKeyRemembered, MODEL } from "@/lib/ai";
+import Icon from "@/components/ui/Icon";
 
 // Bring-your-own-key panel for Claude mode
 const KeyPanel = ({ apiKey, setApiKey, claudeOn, setClaudeOn, onClose }) => {

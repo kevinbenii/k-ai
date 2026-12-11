@@ -1,13 +1,13 @@
 import { HashRouter, Routes, Route } from "react-router-dom";
-import Layout from "./Layout";
-import Home from "./pages/Home";
-import Ask from "./pages/Ask";
-import Brief from "./pages/Brief";
-import Catalog from "./pages/Catalog";
-import ToolPage from "./pages/ToolPage";
-import Compare from "./pages/Compare";
-import Method from "./pages/Method";
-import NotFound from "./pages/NotFound";
+import Layout from "@/app/Layout";
+import Home from "@/pages/Home";
+import Ask from "@/pages/Ask";
+import Brief from "@/pages/Brief";
+import Catalog from "@/pages/Catalog";
+import ToolPage from "@/pages/ToolPage";
+import Compare from "@/pages/Compare";
+import Method from "@/pages/Method";
+import NotFound from "@/pages/NotFound";
 
 // Hash routing so deep links work on GitHub Pages
 const App = () => (

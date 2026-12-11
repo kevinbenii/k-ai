@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { CHECKED, PRICING } from "../data/catalog";
-import { LENSES } from "../lib/search";
-import { CitedText } from "./Cite";
-import Matrix from "./Matrix";
-import { Monogram } from "./ToolCard";
-import Icon from "./Icons";
+import { CHECKED, PRICING } from "@/data/catalog";
+import { LENSES } from "@/lib/search";
+import { CitedText } from "@/features/brief/Cite";
+import Matrix from "@/features/brief/Matrix";
+import { Monogram } from "@/features/catalog/ToolCard";
+import Icon from "@/components/ui/Icon";
 
 const INTENT_LABEL = { search: "Shortlist", compare: "Comparison", alternatives: "Alternatives", profile: "Tool profile", none: "No match" };
 

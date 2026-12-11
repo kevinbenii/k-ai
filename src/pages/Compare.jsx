@@ -1,6 +1,6 @@
 import { useSearchParams, Link } from "react-router-dom";
-import catalog, { toolById } from "../data/catalog";
-import Matrix from "../components/Matrix";
+import catalog, { toolById } from "@/data/catalog";
+import Matrix from "@/features/brief/Matrix";
 
 const SLOTS = 3;
 const DEFAULT = ["otter", "whisper", "descript"];

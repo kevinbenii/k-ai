@@ -1,4 +1,4 @@
-import { LENSES, LENS_IDS } from "../lib/search";
+import { LENSES, LENS_IDS } from "@/lib/search";
 
 // Who the answer is for. Changes ranking, never hides tools.
 const LensPicker = ({ value, onChange, idPrefix = "lens" }) => (

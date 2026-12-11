@@ -1,8 +1,8 @@
 // Builds a "brief" (K·AI's answer format) from catalog cards, with no AI model.
 // Every sentence is assembled from catalog fields and carries the number of the card it came from,
 // so the no-key answer is grounded by construction.
-import { toolById, PRICING } from "../data/catalog";
-import { parseQuestion, search, similarTools, activeConstraints, LENSES, safeLens } from "./search";
+import { toolById, PRICING } from "@/data/catalog";
+import { parseQuestion, search, similarTools, activeConstraints, LENSES, safeLens } from "@/lib/search";
 
 const CONSTRAINT_LABEL = {
     free: "free or free-tier",

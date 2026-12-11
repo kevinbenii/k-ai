@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
-import AskBox, { briefPath } from "../components/AskBox";
-import BriefView from "../components/BriefView";
-import Icon from "../components/Icons";
-import { answerLocally } from "../lib/answer";
-import { askClaude } from "../lib/ai";
-import { safeLens, MAX_QUERY } from "../lib/search";
-import { loadThread, saveThread, clearThread, MAX_TURNS } from "../lib/thread";
-import { useKeyState } from "../lib/keyContext";
+import AskBox, { briefPath } from "@/features/ask/AskBox";
+import BriefView from "@/features/brief/BriefView";
+import Icon from "@/components/ui/Icon";
+import { answerLocally } from "@/lib/answer";
+import { askClaude } from "@/lib/ai";
+import { safeLens, MAX_QUERY } from "@/lib/search";
+import { loadThread, saveThread, clearThread, MAX_TURNS } from "@/lib/thread";
+import { useKeyState } from "@/lib/keyContext";
 
 // Rebuild saved turns (only questions are stored; local answers are recomputed)
 const rebuild = (saved) => {

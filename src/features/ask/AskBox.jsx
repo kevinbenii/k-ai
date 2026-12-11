@@ -1,8 +1,8 @@
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
-import { MAX_QUERY, safeLens } from "../lib/search";
-import LensPicker from "./LensPicker";
-import Icon from "./Icons";
+import { MAX_QUERY, safeLens } from "@/lib/search";
+import LensPicker from "@/features/ask/LensPicker";
+import Icon from "@/components/ui/Icon";
 
 export const briefPath = (q, lens) => `/brief?${new URLSearchParams({ q: q.trim().slice(0, MAX_QUERY), lens: safeLens(lens) })}`;
 

@@ -1,6 +1,6 @@
 import { vi } from "vitest";
-import { isValidKey, saveKey, loadKey, forgetKey, isKeyRemembered, buildUserMessage, buildSystem, cleanAnswer, parseResponse, friendlyError, askClaude } from "./ai";
-import { answerLocally } from "./answer";
+import { isValidKey, saveKey, loadKey, forgetKey, isKeyRemembered, buildUserMessage, buildSystem, cleanAnswer, parseResponse, friendlyError, askClaude } from "@/lib/ai";
+import { answerLocally } from "@/lib/answer";
 
 const fakeKey = "sk-ant-" + "a".repeat(40);
 const brief = answerLocally("translate Twi to English", { lens: "builder" });

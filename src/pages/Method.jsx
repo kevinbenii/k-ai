@@ -1,9 +1,9 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { evaluate } from "../lib/evaluate";
-import { LENSES, LENS_IDS } from "../lib/search";
-import catalog, { CHECKED } from "../data/catalog";
-import { MODEL } from "../lib/ai";
+import { evaluate } from "@/lib/evaluate";
+import { LENSES, LENS_IDS } from "@/lib/search";
+import catalog, { CHECKED } from "@/data/catalog";
+import { MODEL } from "@/lib/ai";
 
 const STEPS = [
     ["Parse", "Spot tool names (\"Otter vs Whisper\"), intent (shortlist, compare, alternatives, profile) and limits such as free, offline, open source or API."],
@@ -30,20 +30,20 @@ const Method = () => {
                 <p className="kai-lede">K·AI is an answer engine you can audit. Answers come only from {catalog.length} catalog cards (checked {CHECKED}), and each claim points back to one.</p>
             </header>
 
-            <ol className="kai-steps">
+            <ol className="kai-method-steps">
                 {STEPS.map(([title, text], i) => (
-                    <li key={title} className="kai-glass"><span className="kai-steps__n">{i + 1}</span><div><h2 className="kai-h3">{title}</h2><p>{text}</p></div></li>
+                    <li key={title} className="kai-glass"><span className="kai-method-steps__n">{String(i + 1).padStart(2, "0")}</span><h2 className="kai-h3">{title}</h2><p>{text}</p></li>
                 ))}
             </ol>
 
             <section className="kai-section" aria-labelledby="bench-title">
                 <div className="kai-section__head">
                     <h2 id="bench-title" className="kai-h2">Benchmark</h2>
-                    <p>{result.questions} questions with known good answers, scored live in your browser. The hard set uses everyday wording that avoids the catalog's own words, and shows where keyword search falls short.</p>
+                    <p className="kai-section__lede">{result.questions} questions with known good answers, scored live in your browser. The hard set uses everyday wording that avoids the catalog's own words, and shows where keyword search falls short.</p>
                 </div>
-                <div className="kai-row kai-bench__lens" role="group" aria-label="Lens for the benchmark">
+                <div className="kai-seg kai-bench__lens" role="group" aria-label="Lens for the benchmark">
                     {LENS_IDS.map((id) => (
-                        <button key={id} type="button" className={`kai-btn ${lens === id ? "kai-btn--primary" : "kai-btn--ghost"}`} aria-pressed={lens === id} onClick={() => run(id)}>{LENSES[id].label}</button>
+                        <button key={id} type="button" className={lens === id ? "is-on" : undefined} aria-pressed={lens === id} onClick={() => run(id)}>{LENSES[id].label}</button>
                     ))}
                 </div>
                 <dl className="kai-stats">

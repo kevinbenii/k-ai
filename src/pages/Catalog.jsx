@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
-import ToolCard from "../components/ToolCard";
-import catalog, { CATEGORIES, PRICING, CHECKED } from "../data/catalog";
-import { search } from "../lib/search";
+import ToolCard from "@/features/catalog/ToolCard";
+import catalog, { CATEGORIES, PRICING, CHECKED } from "@/data/catalog";
+import { search } from "@/lib/search";
 
 const Catalog = () => {
     const [query, setQuery] = useState("");

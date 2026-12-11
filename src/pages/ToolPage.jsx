@@ -1,10 +1,10 @@
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { toolById, PRICING, CHECKED } from "../data/catalog";
-import { similarTools } from "../lib/search";
-import { briefPath } from "../components/AskBox";
-import ToolCard, { Monogram } from "../components/ToolCard";
-import Icon from "../components/Icons";
-import NotFound from "./NotFound";
+import { toolById, PRICING, CHECKED } from "@/data/catalog";
+import { similarTools } from "@/lib/search";
+import { briefPath } from "@/features/ask/AskBox";
+import ToolCard, { Monogram } from "@/features/catalog/ToolCard";
+import Icon from "@/components/ui/Icon";
+import NotFound from "@/pages/NotFound";
 
 const ToolPage = () => {
     const { id } = useParams();

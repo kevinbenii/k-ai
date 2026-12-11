@@ -1,5 +1,5 @@
 import { render, screen, fireEvent, within } from "@testing-library/react";
-import App from "./App";
+import App from "@/app/App";
 
 beforeEach(() => {
     window.sessionStorage.clear();
@@ -11,7 +11,7 @@ test("home page has the ask box, field guides and portfolio chrome", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/brief with receipts/);
     expect(screen.getByRole("search")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "Field guides" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { name: /four points of view/ })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: /Answers you can check/ })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: /Benchmarked/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Start asking/ })).toHaveAttribute("href", "#/ask");
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
@@ -24,11 +24,21 @@ test("the ask page is a focused command page", () => {
     expect(screen.getByRole("search")).toBeInTheDocument();
 });
 
-test("a lens card asks its example question through that lens", () => {
+test("the lens demo re-ranks the same question live", () => {
     render(<App />);
-    fireEvent.click(screen.getByRole("button", { name: /Open source speech to text I can run locally/ }));
-    expect(window.location.hash).toMatch(/lens=builder/);
-    expect(screen.getByText("Builder lens")).toBeInTheDocument();
+    const tabs = screen.getByRole("tablist", { name: "Lens" });
+    const list = () => screen.getByText(/Build a chatbot for my website/).nextElementSibling.textContent;
+    fireEvent.click(within(tabs).getByRole("tab", { name: "Builder" }));
+    const builder = list();
+    fireEvent.click(within(tabs).getByRole("tab", { name: "Strategist" }));
+    expect(within(tabs).getByRole("tab", { name: "Strategist" })).toHaveAttribute("aria-selected", "true");
+    expect(list()).not.toBe(builder);
+});
+
+test("a field guide asks its question", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: /Which tools can translate or transcribe Twi/ }));
+    expect(window.location.hash).toMatch(/^#\/brief\?q=Which/);
 });
 
 test("asking a question shows a cited brief, and a follow-up narrows it", () => {
