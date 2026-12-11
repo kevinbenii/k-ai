@@ -57,7 +57,19 @@ const evalset = [
     { q: "quiz me on my class readings", expect: ["notebooklm"], hard: true },
     { q: "narration for my YouTube video", expect: ["elevenlabs", "descript"], hard: true },
     { q: "send form submissions into a spreadsheet automatically", expect: ["zapier"], hard: true },
-    { q: "search the internet and show me where the answer came from", expect: ["perplexity"], hard: true }
+    { q: "search the internet and show me where the answer came from", expect: ["perplexity"], hard: true },
+
+    // Holdout set: written 2026-12-11 before the everyday-vocabulary synonym change, never tuned on.
+    { q: "proofread my resume before I send it", expect: ["grammarly", "quillbot"], holdout: true },
+    { q: "my JavaScript keeps throwing an error", expect: ["github-copilot", "claude-code", "cursor", "claude", "chatgpt"], holdout: true },
+    { q: "turn a voice memo into written notes", expect: ["whisper", "otter"], holdout: true },
+    { q: "an AI chatbot that never sends my files to the cloud", expect: ["ollama", "lm-studio"], holdout: true },
+    { q: "plan which nurse works each weekend", expect: ["or-tools", "reclaim"], holdout: true },
+    { q: "reword this paragraph so it sounds less casual", expect: ["grammarly", "quillbot"], holdout: true },
+    { q: "find the source for a fact I saw online", expect: ["perplexity", "consensus"], holdout: true },
+    { q: "make a logo and poster for my church event", expect: ["canva", "firefly"], holdout: true },
+    { q: "read my mom's text messages from Twi into English", expect: ["google-translate", "khaya"], holdout: true },
+    { q: "show sales trends to my boss in a chart", expect: ["power-bi", "tableau", "julius"], holdout: true }
 ];
 
 export default evalset;

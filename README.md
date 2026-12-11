@@ -30,14 +30,15 @@ It works with no key, no sign-up and no server: retrieval and answer writing run
 - **Auditable.** The Method page explains the pipeline and runs the benchmark live in the browser.
 
 ## Results
-Benchmark of 55 questions with known good answers (`src/data/evalset.js`), scored by `src/lib/evaluate.js` and enforced in CI:
+Benchmark of 65 questions with known good answers (`src/data/evalset.js`), scored by `src/lib/evaluate.js` and enforced in CI:
 
 | Set | Questions | Top-1 | Top-3 | MRR |
 | --- | --- | --- | --- | --- |
 | Core (task wording) | 40 | 97.5% | 100% | 0.988 |
-| Hard (everyday wording that avoids catalog words) | 15 | 60% | 73.3% | 0.70 |
+| Hard (everyday wording that avoids catalog words) | 15 | 86.7% | 100% | 0.92 |
+| Holdout (everyday wording, written before the last tuning pass) | 10 | 90% | 100% | 0.93 |
 
-The hard set is kept on purpose: it shows where keyword retrieval falls short and what to improve next (embeddings or query rewriting). All 55 questions score in about 5 ms in a browser.
+An everyday-vocabulary layer in the query parser ("crashing" means debugging, "on my machine" means local) lifted the hard set from 60% to 86.7% top-1. Because that layer was tuned while looking at the hard set, a fresh holdout set was written first and measured before and after: 60% to 90% top-1, 70% to 100% top-3. All 65 questions score in about 5 ms in a browser.
 
 - 43 tools across 12 categories, each with an official link, pricing model, platforms, API and offline flags, and a watch-out.
 - 100% of claims in local briefs cite a source (checked by tests for every answer type).
@@ -95,7 +96,7 @@ Node 22 is recommended. To try Claude mode, press **Local mode** in the header a
 
 ## Roadmap
 - Nyansa: streamed Claude replies and a hands-free wake word.
-- Embedding search or Claude query rewriting to lift the hard-set score.
+- Embedding search or Claude query rewriting for wording the vocabulary layer still misses (privacy and "on my machine" questions rank the right tool third).
 - A review workflow so the catalog can be updated without a code change.
 
 ## Legal

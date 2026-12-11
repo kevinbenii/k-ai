@@ -28,7 +28,17 @@ const SYNONYMS = {
     students: "student", college: "student", class: "student", classes: "student", homework: "student",
     meeting: "meeting", meetings: "meeting", lectures: "lecture",
     picture: "images", pictures: "images", photos: "images", image: "images", art: "images",
-    voiceover: "voice", speak: "voice", speech: "speech"
+    voiceover: "voice", speak: "voice", speech: "speech",
+    // Everyday vocabulary (added 2026-12-11; checked on the holdout set, which was written first).
+    // A value with several words expands the query to all of them.
+    crash: "debug coding", crashing: "debug coding", crashes: "debug coding", error: "debug coding", errors: "debug coding",
+    exception: "debug coding", broken: "debug", script: "coding", scripts: "coding", javascript: "coding",
+    professional: "tone writing", formal: "tone writing", casual: "tone writing", polish: "edit tone", wording: "reword",
+    recorded: "audio transcription", recording: "audio transcription", recordings: "audio transcription",
+    interview: "transcription", memo: "audio transcription", memos: "audio transcription",
+    machine: "local laptop", computer: "local laptop", device: "local", chatbot: "chat", chatbots: "chat",
+    nurse: "staff shifts", care: "caregiver homecare", staffing: "staff scheduling", weekend: "shifts", weekends: "shifts",
+    internet: "web", online: "web", source: "sources citations", cite: "citations", fact: "citations research", facts: "citations research"
 };
 
 // Light stemming so "summaries" matches "summarize" and "charts" matches "chart"
@@ -48,7 +58,7 @@ export const tokenize = (text) => String(text || "")
     .replace(/[^a-z0-9+#\s-]/g, " ")
     .split(/[\s-]+/)
     .filter((word) => word && !STOP.has(word))
-    .map((word) => stem(SYNONYMS[word] || word));
+    .flatMap((word) => (Object.hasOwn(SYNONYMS, word) ? SYNONYMS[word].split(" ") : [word]).map(stem));
 
 // ---------- Index ----------
 

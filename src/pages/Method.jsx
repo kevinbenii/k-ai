@@ -50,6 +50,7 @@ const Method = () => {
                     <div className="kai-glass"><dt>Core set: top-1</dt><dd className="num">{result.core.hit1}%</dd><span>{result.core.questions} questions</span></div>
                     <div className="kai-glass"><dt>Core set: top-3</dt><dd className="num">{result.core.hit3}%</dd><span>MRR {result.core.mrr}</span></div>
                     <div className="kai-glass"><dt>Hard set: top-3</dt><dd className="num">{result.hard.hit3}%</dd><span>{result.hard.questions} questions, MRR {result.hard.mrr}</span></div>
+                    <div className="kai-glass"><dt>Holdout: top-3</dt><dd className="num">{result.holdout.hit3}%</dd><span>{result.holdout.questions} unseen questions, MRR {result.holdout.mrr}</span></div>
                     <div className="kai-glass"><dt>Time for all</dt><dd className="num">{result.ms} ms</dd><span>in this browser</span></div>
                 </dl>
                 <details className="kai-details">
@@ -61,7 +62,7 @@ const Method = () => {
                                 {result.rows.map((r) => (
                                     <tr key={r.q}>
                                         <th scope="row">{r.q}</th>
-                                        <td>{r.hard ? "Hard" : "Core"}</td>
+                                        <td>{r.holdout ? "Holdout" : r.hard ? "Hard" : "Core"}</td>
                                         <td className={r.rank === 1 ? "is-good" : r.rank ? "" : "is-bad"}>{r.rank || "Not in top 10"}</td>
                                         <td>{r.top.join(", ")}</td>
                                     </tr>

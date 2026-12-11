@@ -23,6 +23,16 @@ describe("catalog", () => {
 });
 
 describe("parsing", () => {
+    test("expands everyday words to several catalog terms", () => {
+        expect(tokenize("my script keeps crashing")).toEqual(expect.arrayContaining(tokenize("coding debug")));
+        expect(tokenize("on my machine")).toEqual(tokenize("local laptop"));
+    });
+
+    test("ignores object property names in the synonym table", () => {
+        expect(tokenize("constructor toString __proto__ hasOwnProperty")).toEqual(["constructor", "tostr", "__proto__", "hasownproperty"].map((w) => tokenize(w)[0]));
+        expect(() => search("constructor __proto__ valueOf")).not.toThrow();
+    });
+
     test("tokenizes with stop words, synonyms and light stemming", () => {
         expect(tokenize("Which tool should I use to debug my Python code?")).toEqual(tokenize("coding python coding"));
         expect(tokenize("Translate Akan")).toEqual(["translation", "twi"]);

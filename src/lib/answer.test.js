@@ -51,8 +51,10 @@ describe("local briefs", () => {
 describe("benchmark", () => {
     test("stays above the published floor", () => {
         const result = evaluate({ lens: "student" });
-        expect(result.questions).toBe(55);
+        expect(result.questions).toBe(65);
         expect(result.core.hit3).toBeGreaterThanOrEqual(95);
-        expect(result.hard.hit3).toBeGreaterThanOrEqual(70);
+        expect(result.hard.hit3).toBeGreaterThanOrEqual(90);
+        expect(result.holdout.questions).toBe(10);
+        expect(result.holdout.hit3).toBeGreaterThanOrEqual(90);
     });
 });
