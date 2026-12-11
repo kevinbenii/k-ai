@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { KbBar, KbFooter } from "@/kb/KbChrome.jsx";
 import Brand from "@/components/brand/Brand";
-import Weave from "@/components/brand/Weave";
 import KeyPanel from "@/features/claude/KeyPanel";
 import Icon from "@/components/ui/Icon";
 import NavSearch from "@/components/brand/NavSearch";
@@ -55,7 +54,6 @@ const Layout = () => {
                             <NavSearch />
                         </div>
                     </div>
-                    <Weave />
                 </header>
                 {panelOpen && (
                     <KeyPanel apiKey={apiKey} setApiKey={setApiKey} claudeOn={claudeOn} setClaudeOn={setClaudeOn} onClose={() => setPanelOpen(false)} />
