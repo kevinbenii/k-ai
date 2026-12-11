@@ -1,15 +1,15 @@
 /* ---------- Woven thread (one colour per portfolio project, a kente nod) ---------- */
-.kai-weave { height: 1px; opacity: .55;
+.kai-weave { height: 1px; opacity: .35;
   background: repeating-linear-gradient(90deg, #6366f1 0 22px, #f59e0b 22px 30px, #10b981 30px 44px, #f43f5e 44px 50px, #0ea5e9 50px 66px, #8b5cf6 66px 72px, #14b8a6 72px 86px); }
 
 /* ---------- Header ---------- */
 .kai-header { position: sticky; top: 0; z-index: 800; background: rgba(9, 9, 11, .72); -webkit-backdrop-filter: saturate(1.6) blur(14px); backdrop-filter: saturate(1.6) blur(14px); border-bottom: 1px solid var(--kb-line); }
 .kai-header__inner { max-width: var(--kai-wrap); margin: 0 auto; padding: 0 var(--kb-s5); height: 64px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--kb-s4); }
 .kai-brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--kb-ink) !important; justify-self: start; }
-.kai-mark__bg { fill: url(#kai-mark-grad); }
+.kai-mark__bg { fill: url(#kai-mark-grad); stroke: rgba(255, 255, 255, .35); }
 .kai-mark__k { stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .kai-mark__dot { fill: var(--kai-gold); }
-.kai-brand__word { font-size: 1.125rem; font-weight: 700; letter-spacing: -.03em; }
+.kai-brand__word { font-family: var(--kai-head); font-size: 1.25rem; font-weight: 500; letter-spacing: .01em; }
 .kai-brand__dot { color: var(--kai-gold); padding: 0 1px; }
 .kai-brand__tag { font-size: 12px; font-weight: 500; color: var(--kb-faint); border-left: 1px solid var(--kb-line-strong); padding-left: 10px; }
 .kai-nav { display: flex; gap: 2px; }
@@ -17,13 +17,14 @@
 .kai-nav a:hover { color: var(--kb-ink) !important; background: rgba(255, 255, 255, .04); }
 .kai-nav a.active { color: #fff !important; background: rgba(255, 255, 255, .07); }
 .kai-header__actions { display: flex; align-items: center; gap: 8px; justify-self: end; }
-.kai-mode { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--kb-line-strong);
+.kai-mode { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 12px; border-radius: 999px; border: 1px solid var(--kb-line-strong);
   background: transparent; color: var(--kb-ink-2); font: inherit; font-size: 13px; font-weight: 500; cursor: pointer; transition: border-color .15s, color .15s, background .15s; }
 .kai-mode:hover { border-color: rgba(255, 255, 255, .28); color: #fff; background: rgba(255, 255, 255, .04); }
-.kai-mode.is-on { border-color: rgba(245, 194, 91, .45); color: #fde7b0; }
+.kai-mode.is-on { border-color: rgba(255, 255, 255, .5); color: #fff; }
 .kai-mode .kai-icon { width: 15px; height: 15px; }
+@media (max-width: 1240px) { .kai-brand__tag { display: none; } }
 @media (max-width: 960px) {
-  .kai-brand__tag, .kai-header__ask { display: none; }
+  .kai-brand__tag { display: none; }
   .kai-header__inner { grid-template-columns: 1fr auto; height: auto; padding-top: 10px; padding-bottom: 10px; row-gap: 8px; }
   .kai-nav { grid-column: 1 / -1; grid-row: 2; overflow-x: auto; justify-content: space-between; margin: 0 -8px; }
 }

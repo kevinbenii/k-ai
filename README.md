@@ -2,6 +2,8 @@
 
 **An answer engine for choosing AI tools.** Ask a question such as *"Which tools can translate or transcribe Twi?"* or *"Compare Otter vs Whisper"* and K·AI returns a short brief: a bottom line, key points, a decision matrix, watch-outs and follow-up questions. Every claim is numbered back to a hand-checked catalog card and the tool's official site.
 
+**Nyansa** (Akan for *wisdom*) is the built-in assistant: talk or type, and it answers like an advisor, with every claim cited.
+
 It works with no key, no sign-up and no server: retrieval and answer writing run in the browser. Visitors who bring their own Anthropic API key can switch on **Claude mode**, where Claude writes the brief from the same numbered sources and any claim without a valid source is dropped.
 
 [![ci](https://github.com/kevinbenii/k-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/kevinbenii/k-ai/actions/workflows/ci.yml)
@@ -12,16 +14,19 @@ It works with no key, no sign-up and no server: retrieval and answer writing run
 
 ![K·AI home: hero with the ask box and quick asks](docs/home.webp)
 
+![Nyansa, the voice assistant, answering with cited sources and a shortlist](docs/assistant.webp)
+
 ![A brief with numbered citations, decision matrix and receipts](docs/brief.webp)
 
 ## What makes it different
+- **Nyansa, an always-ready assistant.** A conversational desk with voice in (browser speech recognition) and spoken replies, a greeting that fits the time of day, starter questions, session memory, follow-ups like "which of these are free?", and `Ctrl/Cmd + K` to focus. It learns your lens from plain words ("I'm a developer") and every answer carries numbered source chips, a shortlist and a link to the full brief.
 - **Briefs, not chat.** Answers follow a consulting-style format (bottom line, key points, decision matrix, watch-outs, keep digging) instead of a wall of text.
 - **Receipts for every claim.** Citation chips link each sentence to its source card; hovering a chip highlights the receipt.
 - **Lenses.** Student, Builder, Analyst or Strategist reorder results for the reader's goal (free first, APIs and open source, data tools, team cost and risk). A lens never hides a tool.
 - **Follow-ups that remember.** "Which of these are free?" or "compare the top two" works on the previous answer.
 - **Field guides** from real problems: hurricane readiness, home care scheduling, small online stores, Twi and English, sales practice and CIS coursework, each linked to a related portfolio project.
-- **A real home page.** A landing page explains the pipeline, the four lenses, the field guides and the live benchmark; `/ask` is a focused command page.
-- **Studio look.** A calm near-black canvas, crisp Inter type, one restrained brand gradient, a live product preview and an interactive lens demo, all self-hosted (no external fonts or CDNs). Motion turns off for reduced-motion users.
+- **A real home page.** Hero with stat callouts, a section introducing Nyansa, the pipeline, the four lenses, field guides, the live benchmark and an FAQ; `/ask` is a focused command page and a pill search sits in the header.
+- **Mono look.** Black and white with light geometric Outfit headings, outlined pill buttons and generative wireframe "contour orbs" drawn live on canvas (original code, no image assets). Everything is self-hosted (no external fonts or CDNs), and animation stops for reduced-motion users and when offscreen.
 - **Auditable.** The Method page explains the pipeline and runs the benchmark live in the browser.
 
 ## Results
@@ -36,7 +41,7 @@ The hard set is kept on purpose: it shows where keyword retrieval falls short an
 
 - 43 tools across 12 categories, each with an official link, pricing model, platforms, API and offline flags, and a watch-out.
 - 100% of claims in local briefs cite a source (checked by tests for every answer type).
-- 39 automated tests; first load is about 122 KB of gzipped JS and CSS, and the 96 KB Anthropic SDK chunk loads only in Claude mode.
+- 54 automated tests; first load is about 130 KB of gzipped JS and CSS, and the 96 KB Anthropic SDK chunk loads only in Claude mode.
 
 ## How it works
 ```
@@ -53,15 +58,18 @@ question ─► parse ─► retrieve ─► lens ─► compose brief ─► (o
 | Claude mode: prompt, schema, grounding check, key storage | `src/lib/ai.js` |
 | Benchmark | `src/data/evalset.js`, `src/lib/evaluate.js` |
 | App shell and routes | `src/app/` |
+| Nyansa assistant: intents, replies, session memory, voice hooks | `src/features/assistant/` |
 | Features: ask box and lenses, brief view, catalog card, Claude key panel | `src/features/` |
-| Shared UI (button, section, icons, brand) | `src/components/` |
-| Pages | `src/pages/` (Home and its sections in `home/`, Ask, Brief, Catalog, Tool, Compare, Method) |
+| Shared UI (button, section, icons, brand, header search, contour orb art) | `src/components/` |
+| Pages | `src/pages/` (Home and its sections in `home/`, Assistant, Ask, Brief, Catalog, Tool, Compare, Method) |
 | Design | `src/styles/` (tokens, layout, components, pages) on the shared kb design system (`src/kb/`) |
 
 ## Tech stack
 | Layer | Tools |
 | --- | --- |
 | Front end | React 19, React Router 7 (hash routing for GitHub Pages) |
+| Voice | Web Speech API (speech recognition and speech synthesis built into the browser), with typed input as the fallback |
+| Type | Outfit (headings) and Inter (body), self-hosted variable fonts |
 | Search | Hand-written BM25 with field weights, synonyms and light stemming (no dependencies) |
 | AI (optional) | Claude (`claude-opus-5-5`) through the official Anthropic SDK, structured JSON output, visitor's own key |
 | Build | Vite 8 |
@@ -79,12 +87,14 @@ Node 22 is recommended. To try Claude mode, press **Local mode** in the header a
 
 ## Security and privacy
 - Strict Content Security Policy added at build: no inline scripts or styles, and the only outside host is `api.anthropic.com`.
-- No accounts, cookies, analytics or backend. Questions stay in the tab's session storage.
+- No accounts, cookies, analytics or backend. Questions and the Nyansa conversation stay in the tab's session storage.
+- Voice is optional. Speech recognition is done by the browser itself; K·AI never receives audio.
 - The API key stays in the browser (session storage unless the visitor opts in) and is sent only to Anthropic.
 - Model output is parsed against a JSON schema, clamped, shown as plain text, and every claim must cite a real source.
 - CI runs lint, tests, a build check (no source maps, no inline code, no secrets), a secret scan and a dependency audit.
 
 ## Roadmap
+- Nyansa: streamed Claude replies and a hands-free wake word.
 - Embedding search or Claude query rewriting to lift the hard-set score.
 - A review workflow so the catalog can be updated without a code change.
 
