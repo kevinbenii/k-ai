@@ -61,13 +61,14 @@ question ─► parse ─► retrieve ─► lens ─► compose brief ─► (o
 | Front end | React 19, React Router 7 (hash routing for GitHub Pages) |
 | Search | Hand-written BM25 with field weights, synonyms and light stemming (no dependencies) |
 | AI (optional) | Claude (`claude-opus-5-5`) through the official Anthropic SDK, structured JSON output, visitor's own key |
-| Quality | Jest + React Testing Library, ESLint, GitHub Actions CI, Dependabot |
+| Build | Vite 8 |
+| Quality | Vitest + React Testing Library, ESLint 10, GitHub Actions CI, Dependabot |
 | Hosting | GitHub Pages, deployed automatically from `main` |
 
 ## Run locally
 ```bash
 npm ci
-npm start        # http://localhost:3000/k-ai
+npm run dev      # http://localhost:5173/k-ai/
 npm test         # unit, benchmark and page tests
 npm run build    # production build in build/
 ```
@@ -83,7 +84,6 @@ Node 22 is recommended. To try Claude mode, press **Local mode** in the header a
 ## Roadmap
 - Embedding search or Claude query rewriting to lift the hard-set score.
 - A review workflow so the catalog can be updated without a code change.
-- Move from Create React App to Vite.
 
 ## Legal
 - Code: all rights reserved, see [LICENSE](LICENSE).

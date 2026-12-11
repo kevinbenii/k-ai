@@ -1,14 +1,17 @@
 // Test setup: jest-dom matchers and browser APIs that jsdom lacks
-import "@testing-library/jest-dom";
-import { TextEncoder, TextDecoder } from "util";
+import "@testing-library/jest-dom/vitest";
+import { cleanup } from "@testing-library/react";
+import { afterEach } from "vitest";
 
-if (!global.TextEncoder) global.TextEncoder = TextEncoder;
-if (!global.TextDecoder) global.TextDecoder = TextDecoder;
-if (!window.matchMedia) {
-    window.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
-}
-window.scrollTo = () => {};
-window.HTMLElement.prototype.scrollIntoView = function scrollIntoView() {};
-if (!global.IntersectionObserver) {
-    global.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
+afterEach(() => cleanup());
+
+if (typeof window !== "undefined") {
+    if (!window.matchMedia) {
+        window.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
+    }
+    window.scrollTo = () => {};
+    window.HTMLElement.prototype.scrollIntoView = function scrollIntoView() {};
+    if (!globalThis.IntersectionObserver) {
+        globalThis.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
+    }
 }

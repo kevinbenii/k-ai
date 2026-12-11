@@ -15,7 +15,7 @@ export const isValidKey = (key) => typeof key === "string" && /^sk-ant-[A-Za-z0-
 export const loadKey = () => {
     try {
         return window.sessionStorage.getItem(KEY_NAME) || window.localStorage.getItem(KEY_NAME) || "";
-    } catch (error) {
+    } catch {
         return "";
     }
 };
@@ -23,7 +23,7 @@ export const loadKey = () => {
 export const isKeyRemembered = () => {
     try {
         return Boolean(window.localStorage.getItem(KEY_NAME));
-    } catch (error) {
+    } catch {
         return false;
     }
 };
@@ -32,7 +32,7 @@ export const saveKey = (key, remember) => {
     try {
         forgetKey();
         (remember ? window.localStorage : window.sessionStorage).setItem(KEY_NAME, key.trim());
-    } catch (error) {
+    } catch {
         // Storage blocked: the key just isn't kept
     }
 };
@@ -41,7 +41,7 @@ export const forgetKey = () => {
     try {
         window.sessionStorage.removeItem(KEY_NAME);
         window.localStorage.removeItem(KEY_NAME);
-    } catch (error) {
+    } catch {
         // nothing stored
     }
 };
@@ -128,8 +128,8 @@ export const parseResponse = (response, sourceCount) => {
     let data;
     try {
         data = JSON.parse(text);
-    } catch (error) {
-        throw new Error("bad-shape");
+    } catch (cause) {
+        throw new Error("bad-shape", { cause });
     }
     return cleanAnswer(data, sourceCount);
 };

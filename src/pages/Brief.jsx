@@ -26,31 +26,38 @@ const Brief = () => {
     const q = (params.get("q") || "").slice(0, MAX_QUERY).trim();
     const lens = safeLens(params.get("lens"));
     const [turns, setTurns] = useState(() => rebuild(loadThread()));
-    const handled = useRef("");
+    const [handled, setHandled] = useState("");
+    const requested = useRef(new WeakSet());
     const endRef = useRef(null);
 
-    useEffect(() => {
-        if (!q) return;
-        const key = `${q}|${lens}`;
-        if (handled.current === key) return;
-        handled.current = key;
+    // A new question in the URL adds a turn. This runs during render (React's pattern for
+    // adjusting state when inputs change), so there is no extra effect pass.
+    const key = q ? `${q}|${lens}` : "";
+    if (key && key !== handled) {
+        setHandled(key);
         const last = turns[turns.length - 1];
-        if (last && last.q === q && last.lens === lens) return;   // reload of the same question
+        if (!last || last.q !== q || last.lens !== lens) {   // a reload of the same question adds nothing
+            const previous = last ? last.brief : null;
+            const brief = answerLocally(q, { lens, previous });
+            const useClaude = Boolean(apiKey) && claudeOn && brief.sources.length > 0;
+            const turn = { q, lens, brief, earlier: last ? last.q : "", claude: null, status: useClaude ? "thinking" : "done" };
+            setTurns([...turns, turn].slice(-MAX_TURNS));
+        }
+    }
 
-        const previous = last ? last.brief : null;
-        const brief = answerLocally(q, { lens, previous });
-        const useClaude = Boolean(apiKey) && claudeOn && brief.sources.length > 0;
-        const turn = { q, lens, brief, claude: null, status: useClaude ? "thinking" : "done" };
-        const next = [...turns, turn].slice(-MAX_TURNS);
-        setTurns(next);
-        saveThread(next);
+    // Keep the thread in session storage
+    useEffect(() => { saveThread(turns); }, [turns]);
 
-        if (useClaude) {
-            askClaude({ brief, earlier: last ? last.q : "", apiKey }).then(({ answer, error }) => {
+    // Ask Claude for any turn that is waiting on it (each turn once)
+    useEffect(() => {
+        for (const turn of turns) {
+            if (turn.status !== "thinking" || requested.current.has(turn)) continue;
+            requested.current.add(turn);
+            askClaude({ brief: turn.brief, earlier: turn.earlier, apiKey }).then(({ answer, error }) => {
                 setTurns((current) => current.map((t) => (t === turn ? { ...t, claude: answer || null, claudeError: error || "", status: "done" } : t)));
             });
         }
-    }, [q, lens, turns, apiKey, claudeOn]);
+    }, [turns, apiKey]);
 
     useEffect(() => {
         if (turns.length > 1 && endRef.current && endRef.current.scrollIntoView) {
@@ -63,7 +70,7 @@ const Brief = () => {
     const startOver = () => {
         clearThread();
         setTurns([]);
-        handled.current = "";
+        setHandled("");
         navigate("/");
     };
 

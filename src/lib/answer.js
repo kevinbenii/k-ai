@@ -133,7 +133,7 @@ const profileBrief = (parsed, lens) => {
 export const answerLocally = (question, { lens = "student", previous = null } = {}) => {
     lens = safeLens(lens);
     const parsed = parseQuestion(question, previous);
-    let built = null;
+    let built;
     if (parsed.intent === "compare" && parsed.ids.length >= 2) built = compareBrief(parsed);
     else if (parsed.intent === "alternatives") built = alternativesBrief(parsed, lens);
     else if (parsed.intent === "profile") built = profileBrief(parsed, lens);
