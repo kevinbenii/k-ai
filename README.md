@@ -1,6 +1,8 @@
 # K·AI
 
-**One hub for every AI tool.** K·AI is a React web app that helps students and professionals find the right AI tool for studying, coding, business and writing. Four built-in tools run on Claude, and a live, editable tool directory is backed by a REST API.
+**An answer engine for choosing AI tools.** Ask a question such as *"Which tools can translate or transcribe Twi?"* or *"Compare Otter vs Whisper"* and K·AI returns a short brief: a bottom line, key points, a decision matrix, watch-outs and follow-up questions. Every claim is numbered back to a hand-checked catalog card and the tool's official site.
+
+It works with no key, no sign-up and no server: retrieval and answer writing run in the browser. Visitors who bring their own Anthropic API key can switch on **Claude mode**, where Claude writes the brief from the same numbered sources and any claim without a valid source is dropped.
 
 [![ci](https://github.com/kevinbenii/k-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/kevinbenii/k-ai/actions/workflows/ci.yml)
 [![deploy](https://github.com/kevinbenii/k-ai/actions/workflows/deploy.yml/badge.svg)](https://github.com/kevinbenii/k-ai/actions/workflows/deploy.yml)
@@ -8,68 +10,77 @@
 
 **Live demo:** https://kevinbenii.github.io/k-ai/
 
-![K·AI home page](docs/screenshot.png)
+![K·AI home: ask box, lens picker and a live sample brief](docs/home.webp)
 
-![Study tool with a sample result](docs/ai-tool-screenshot.png)
+![A brief with numbered citations, decision matrix and receipts](docs/brief.webp)
 
-## Features
-- **Four working AI tools, powered by Claude.** Study (notes to study guide), Code Fixer (find and fix bugs), Task (weekly plan) and Write (drafts and edits). Visitors bring their own Anthropic API key, which stays in their browser, or press **See a sample** to try it with no key. Answers come back as schema-checked JSON and are shown as plain text.
-- **AI directory with full CRUD.** Search as you type, filter by category, sort by name or free-first, open a details dialog, and add, edit or delete tools (with image upload). Data comes from an Express + MongoDB API hosted on Render.
-- **Same validation on both sides.** The form checks the same rules as the server's Joi schema, so users get instant feedback and the API still rejects bad input.
-- **12 pages, 39 reusable components.** Category pages, tool pages, Help with FAQ and contact form, and About.
-- **Contact form** that sends without leaving the page (Web3Forms) with toast feedback.
-- **Responsive, accessible UI.** Keyboard-closable dialogs, labelled forms, semantic landmarks.
+## What makes it different
+- **Briefs, not chat.** Answers follow a consulting-style format (bottom line, key points, decision matrix, watch-outs, keep digging) instead of a wall of text.
+- **Receipts for every claim.** Citation chips link each sentence to its source card; hovering a chip highlights the receipt.
+- **Lenses.** Student, Builder, Analyst or Strategist reorder results for the reader's goal (free first, APIs and open source, data tools, team cost and risk). A lens never hides a tool.
+- **Follow-ups that remember.** "Which of these are free?" or "compare the top two" works on the previous answer.
+- **Field guides** from real problems: hurricane readiness, home care scheduling, small online stores, Twi and English, sales practice and CIS coursework, each linked to a related portfolio project.
+- **Auditable.** The Method page explains the pipeline and runs the benchmark live in the browser.
+
+## Results
+Benchmark of 55 questions with known good answers (`src/data/evalset.js`), scored by `src/lib/evaluate.js` and enforced in CI:
+
+| Set | Questions | Top-1 | Top-3 | MRR |
+| --- | --- | --- | --- | --- |
+| Core (task wording) | 40 | 97.5% | 100% | 0.988 |
+| Hard (everyday wording that avoids catalog words) | 15 | 60% | 73.3% | 0.70 |
+
+The hard set is kept on purpose: it shows where keyword retrieval falls short and what to improve next (embeddings or query rewriting). All 55 questions score in about 5 ms in a browser.
+
+- 43 tools across 12 categories, each with an official link, pricing model, platforms, API and offline flags, and a watch-out.
+- 100% of claims in local briefs cite a source (checked by tests for every answer type).
+- 39 automated tests; first load is about 122 KB of gzipped JS and CSS, and the 96 KB Anthropic SDK chunk loads only in Claude mode.
+
+## How it works
+```
+question ─► parse ─► retrieve ─► lens ─► compose brief ─► (optional) Claude rewrite
+            names,   BM25 over   re-rank   bottom line,      same numbered sources,
+            intent,  catalog     for the   points, matrix,   uncited claims dropped
+            limits   cards       reader    watch-outs
+```
+| Step | Code |
+| --- | --- |
+| Catalog (the grounded source) | `src/data/catalog.js` |
+| Question parsing, BM25 search, lenses, similar tools | `src/lib/search.js` |
+| Brief composer (local, no model) | `src/lib/answer.js` |
+| Claude mode: prompt, schema, grounding check, key storage | `src/lib/ai.js` |
+| Benchmark | `src/data/evalset.js`, `src/lib/evaluate.js` |
+| Pages | `src/pages/` (Ask, Brief, Catalog, Tool, Compare, Method) |
+| Design | `src/app.css` on the shared kb design system (`src/kb/`) |
 
 ## Tech stack
 | Layer | Tools |
 | --- | --- |
-| AI | Claude (`claude-opus-5-5`) through the official Anthropic TypeScript/JavaScript SDK, structured JSON output, loaded only when a tool runs |
-| Front end | React 19, React Router 7 (hash routing for GitHub Pages), Axios, React Hot Toast, Yet Another React Lightbox |
-| API (separate service) | Node.js, Express, MongoDB/Mongoose, Joi validation, Multer uploads, hosted on Render |
+| Front end | React 19, React Router 7 (hash routing for GitHub Pages) |
+| Search | Hand-written BM25 with field weights, synonyms and light stemming (no dependencies) |
+| AI (optional) | Claude (`claude-opus-5-5`) through the official Anthropic SDK, structured JSON output, visitor's own key |
 | Quality | Jest + React Testing Library, ESLint, GitHub Actions CI, Dependabot |
 | Hosting | GitHub Pages, deployed automatically from `main` |
-
-## Architecture
-```
-Browser (React SPA on GitHub Pages)
-   |-- GET/POST/PUT/DELETE /api/tools (JSON + image upload) --> K·AI API (Express on Render) --> MongoDB
-   '-- POST /v1/messages with the visitor's own key ----------> Anthropic API (Claude)
-```
-Service addresses live in `src/config.json`. Each tool's instructions and sample answer live in `src/lib/aiTools.js`; the request, key handling and answer checks are in `src/lib/ai.js`.
-
-## Project layout
-```
-src/
-  App.jsx           routes
-  Layout.jsx        header, page, footer
-  pages/            one folder per page
-  components/       reusable UI (cards, dialogs, forms, tool list)
-  lib/tools.js      shared validation and helpers
-  lib/ai.js         Claude request, key storage, answer checks
-  lib/aiTools.js    the four AI tools' instructions and samples
-  config.json       API and service addresses
-scripts/            build-time Content Security Policy and build checks
-public/             static assets
-```
 
 ## Run locally
 ```bash
 npm ci
 npm start        # http://localhost:3000/k-ai
-npm test         # unit and component tests
+npm test         # unit, benchmark and page tests
 npm run build    # production build in build/
 ```
-Node 22 is recommended. To try the AI tools locally, open a tool page, press **Add key** and paste an Anthropic API key from the [Claude Console](https://platform.claude.com). The free Render API sleeps when idle, so the first load of the directory can take up to a minute.
+Node 22 is recommended. To try Claude mode, press **Local mode** in the header and paste an Anthropic API key from the [Claude Console](https://platform.claude.com).
 
-## Quality
-- 41 automated tests (AI request shape, key storage, answer checks, AI box behaviour, validation rules, safe links, tool list states, directory search and sort, app smoke test), run on every push and pull request.
-- Production bundle: about 139 KB of JavaScript (gzipped); the 96 KB AI SDK chunk loads only when someone presses Generate.
-- CI also runs lint, a secret scan and a dependency audit. Production builds ship without source maps and with a Content Security Policy.
+## Security and privacy
+- Strict Content Security Policy added at build: no inline scripts or styles, and the only outside host is `api.anthropic.com`.
+- No accounts, cookies, analytics or backend. Questions stay in the tab's session storage.
+- The API key stays in the browser (session storage unless the visitor opts in) and is sent only to Anthropic.
+- Model output is parsed against a JSON schema, clamped, shown as plain text, and every claim must cite a real source.
+- CI runs lint, tests, a build check (no source maps, no inline code, no secrets), a secret scan and a dependency audit.
 
 ## Roadmap
-- File upload (PDF, images) for the AI tools.
-- A hosted option so visitors can try the tools without their own key.
-- User accounts and a review queue for new tool submissions.
+- Embedding search or Claude query rewriting to lift the hard-set score.
+- A review workflow so the catalog can be updated without a code change.
 - Move from Create React App to Vite.
 
 ## Legal

@@ -5,6 +5,6 @@ Please use GitHub's private vulnerability reporting (Security tab, "Report a vul
 instead of a public issue, so details stay private until fixed. Expect a reply within 7 days.
 
 ## Scope
-This repository is the K·AI website: a static React site on GitHub Pages. It talks to the
-K·AI tools API (a separate Express service) and a third-party contact form service.
+This repository is the K·AI website: a static React site on GitHub Pages with no backend. Its only
+outside connection is to Anthropic's API, made from the visitor's browser with the visitor's own key.
 Its code is visible to anyone, like every website's; it is protected by its license (`LICENSE`).

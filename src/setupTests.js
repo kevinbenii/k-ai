@@ -7,7 +7,8 @@ if (!global.TextDecoder) global.TextDecoder = TextDecoder;
 if (!window.matchMedia) {
     window.matchMedia = () => ({ matches: false, addListener() {}, removeListener() {}, addEventListener() {}, removeEventListener() {} });
 }
-if (!window.scrollTo) window.scrollTo = () => {};
+window.scrollTo = () => {};
+window.HTMLElement.prototype.scrollIntoView = function scrollIntoView() {};
 if (!global.IntersectionObserver) {
     global.IntersectionObserver = class { observe() {} unobserve() {} disconnect() {} };
 }

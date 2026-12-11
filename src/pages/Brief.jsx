@@ -1,0 +1,102 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import AskBox, { briefPath } from "../components/AskBox";
+import BriefView from "../components/BriefView";
+import Icon from "../components/Icons";
+import { answerLocally } from "../lib/answer";
+import { askClaude } from "../lib/ai";
+import { safeLens, MAX_QUERY } from "../lib/search";
+import { loadThread, saveThread, clearThread, MAX_TURNS } from "../lib/thread";
+import { useKeyState } from "../lib/keyContext";
+
+// Rebuild saved turns (only questions are stored; local answers are recomputed)
+const rebuild = (saved) => {
+    const turns = [];
+    for (const { q, lens } of saved) {
+        const previous = turns.length ? turns[turns.length - 1].brief : null;
+        turns.push({ q, lens, brief: answerLocally(q, { lens, previous }), claude: null, status: "done" });
+    }
+    return turns;
+};
+
+const Brief = () => {
+    const [params] = useSearchParams();
+    const navigate = useNavigate();
+    const { apiKey, claudeOn, openPanel } = useKeyState();
+    const q = (params.get("q") || "").slice(0, MAX_QUERY).trim();
+    const lens = safeLens(params.get("lens"));
+    const [turns, setTurns] = useState(() => rebuild(loadThread()));
+    const handled = useRef("");
+    const endRef = useRef(null);
+
+    useEffect(() => {
+        if (!q) return;
+        const key = `${q}|${lens}`;
+        if (handled.current === key) return;
+        handled.current = key;
+        const last = turns[turns.length - 1];
+        if (last && last.q === q && last.lens === lens) return;   // reload of the same question
+
+        const previous = last ? last.brief : null;
+        const brief = answerLocally(q, { lens, previous });
+        const useClaude = Boolean(apiKey) && claudeOn && brief.sources.length > 0;
+        const turn = { q, lens, brief, claude: null, status: useClaude ? "thinking" : "done" };
+        const next = [...turns, turn].slice(-MAX_TURNS);
+        setTurns(next);
+        saveThread(next);
+
+        if (useClaude) {
+            askClaude({ brief, earlier: last ? last.q : "", apiKey }).then(({ answer, error }) => {
+                setTurns((current) => current.map((t) => (t === turn ? { ...t, claude: answer || null, claudeError: error || "", status: "done" } : t)));
+            });
+        }
+    }, [q, lens, turns, apiKey, claudeOn]);
+
+    useEffect(() => {
+        if (turns.length > 1 && endRef.current && endRef.current.scrollIntoView) {
+            endRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+    }, [turns.length]);
+
+    const ask = (text) => navigate(briefPath(text, lens));
+
+    const startOver = () => {
+        clearThread();
+        setTurns([]);
+        handled.current = "";
+        navigate("/");
+    };
+
+    if (!q && turns.length === 0) {
+        return (
+            <section className="kai-wrap kai-section kai-empty">
+                <h1 className="kai-h2">No question yet</h1>
+                <p>Ask K·AI which AI tool fits your task.</p>
+                <AskBox id="ask-empty" />
+            </section>
+        );
+    }
+
+    return (
+        <div className="kai-wrap kai-thread">
+            <div className="kai-thread__bar">
+                <p><strong>{turns.length}</strong> {turns.length === 1 ? "question" : "questions"} in this brief</p>
+                <div className="kai-row">
+                    {!apiKey && <button type="button" className="kai-btn kai-btn--ghost" onClick={openPanel}><Icon name="spark" /> Write it with Claude</button>}
+                    <button type="button" className="kai-btn kai-btn--ghost" onClick={startOver}><Icon name="plus" /> New brief</button>
+                </div>
+            </div>
+            {turns.map((turn, i) => (
+                <div key={i} ref={i === turns.length - 1 ? endRef : undefined}>
+                    <BriefView turn={turn} index={i} onAsk={ask} />
+                </div>
+            ))}
+            <div className="kai-followup">
+                <AskBox id="ask-follow" initialLens={lens} label="Ask a follow-up" placeholder="Ask a follow-up, e.g. “which of these are free?”" />
+            </div>
+            <p className="kai-muted kai-followup__hint">Follow-ups like “which of these work offline?” look within your last answer. <Link to="/method">How answers are built</Link></p>
+        </div>
+    );
+};
+
+export default Brief;

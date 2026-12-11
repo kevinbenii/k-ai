@@ -1,31 +1,67 @@
-import Header from "./components/header/Header";
-import { KbBar } from "./kb/KbChrome.jsx";
-import Footer from "./components/footer/Footer";
-import { Outlet } from "react-router-dom";
-import { Toaster } from "react-hot-toast";
+import { useEffect, useMemo, useState } from "react";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { KbBar, KbFooter } from "./kb/KbChrome.jsx";
+import Brand from "./components/Brand";
+import Weave from "./components/Weave";
+import KeyPanel from "./components/KeyPanel";
+import Icon from "./components/Icons";
+import { KeyContext } from "./lib/keyContext";
+import { loadKey } from "./lib/ai";
+import { loadClaudeOn, saveClaudeOn } from "./lib/thread";
 
-// Header, page, footer
+const LEGAL = "https://github.com/kevinbenii/k-ai/blob/main/LEGAL.md";
+
 const Layout = () => {
-    return (
-        <div id="content" data-kb-project="kai">
-            <KbBar project="kai" />
-            <Header />
-            <main>
-                <Outlet />
-            </main>
-            <Footer />
+    const [apiKey, setApiKey] = useState(loadKey);
+    const [claudeOn, setClaudeOnState] = useState(loadClaudeOn);
+    const [panelOpen, setPanelOpen] = useState(false);
+    const location = useLocation();
 
-            {/* Pop-up messages (React Hot Toast) */}
-            <Toaster
-                position="top-center"
-                toastOptions={{
-                    style: {
-                        background: "#121829",
-                        color: "#f3f4fa",
-                        border: "1px solid rgba(243, 244, 250, 0.08)"
-                    }
-                }} />
-        </div>
+    const setClaudeOn = (on) => {
+        setClaudeOnState(on);
+        saveClaudeOn(on);
+    };
+
+    // New page: go to the top and move focus to the main content
+    useEffect(() => {
+        window.scrollTo(0, 0);
+    }, [location.pathname]);
+
+    const keyState = useMemo(() => ({ apiKey, setApiKey, claudeOn, setClaudeOn, openPanel: () => setPanelOpen(true) }), [apiKey, claudeOn]);
+    const claudeActive = Boolean(apiKey) && claudeOn;
+
+    return (
+        <KeyContext.Provider value={keyState}>
+            <div className="kb kai" data-kb-project="kai">
+                <a className="kb-skip" href="#main" onClick={(event) => { event.preventDefault(); document.getElementById("main")?.focus(); }}>Skip to content</a>
+                <KbBar project="kai" />
+                <header className="kai-header">
+                    <div className="kai-header__inner">
+                        <Brand />
+                        <nav className="kai-nav" aria-label="K·AI">
+                            <NavLink to="/" end>Ask</NavLink>
+                            <NavLink to="/catalog">Catalog</NavLink>
+                            <NavLink to="/compare">Compare</NavLink>
+                            <NavLink to="/method">Method</NavLink>
+                        </nav>
+                        <button type="button" className={`kai-mode${claudeActive ? " is-on" : ""}`} aria-expanded={panelOpen}
+                            onClick={() => setPanelOpen(!panelOpen)}>
+                            <Icon name={claudeActive ? "spark" : "key"} />
+                            <span>{claudeActive ? "Claude mode on" : "Local mode"}</span>
+                        </button>
+                    </div>
+                    <Weave />
+                </header>
+                {panelOpen && (
+                    <KeyPanel apiKey={apiKey} setApiKey={setApiKey} claudeOn={claudeOn} setClaudeOn={setClaudeOn} onClose={() => setPanelOpen(false)} />
+                )}
+                <main id="main" tabIndex={-1}>
+                    <Outlet />
+                </main>
+                <KbFooter project="kai" legalHref={LEGAL}
+                    note="An answer engine for choosing AI tools. Answers come from a hand-checked catalog with numbered sources; Claude mode is optional and uses your own key." />
+            </div>
+        </KeyContext.Provider>
     );
 };
 
