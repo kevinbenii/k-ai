@@ -1,14 +1,78 @@
-import { render, screen, waitFor } from "@testing-library/react";
-import axios from "axios";
+import { render, screen, fireEvent, within } from "@testing-library/react";
 import App from "./App";
 
-jest.mock("axios", () => ({ get: jest.fn(), post: jest.fn(), put: jest.fn(), delete: jest.fn() }));
+beforeEach(() => {
+    window.sessionStorage.clear();
+    window.location.hash = "#/";
+});
 
-test("home page renders with navigation and footer", async () => {
-    axios.get.mockResolvedValue({ data: [] });
+test("home page has the ask box, field guides and portfolio chrome", () => {
     render(<App />);
-    expect(screen.getByRole("banner")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(/brief with receipts/);
+    expect(screen.getByRole("search")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Field guides" })).toBeInTheDocument();
     expect(screen.getByRole("contentinfo")).toBeInTheDocument();
-    expect(screen.getAllByText(/AI Directory/i).length).toBeGreaterThan(0);
-    await waitFor(() => expect(screen.queryByText("Loading tools...")).not.toBeInTheDocument());
+});
+
+test("asking a question shows a cited brief, and a follow-up narrows it", () => {
+    render(<App />);
+    fireEvent.change(screen.getByLabelText("Ask K·AI"), { target: { value: "design images for marketing" } });
+    fireEvent.click(screen.getByRole("button", { name: /Get the brief/ }));
+
+    const brief = screen.getAllByRole("article")[0];
+    expect(within(brief).getByRole("heading", { level: 2 })).toHaveTextContent("design images for marketing");
+    expect(within(brief).getByText("Bottom line")).toBeInTheDocument();
+    expect(within(brief).getAllByRole("button", { name: /^Source \d+$/ }).length).toBeGreaterThan(2);
+    expect(within(brief).getByRole("complementary", { name: "Sources" })).toBeInTheDocument();
+    expect(window.sessionStorage.getItem("kai-thread")).toMatch(/design images/);
+
+    fireEvent.click(within(brief).getByRole("button", { name: /Which of these are free/ }));
+    expect(screen.getAllByRole("article")).toHaveLength(2);
+    expect(screen.getByText(/looked within your previous/)).toBeInTheDocument();
+});
+
+test("official links open safely in a new tab", () => {
+    window.location.hash = "#/brief?q=Compare%20Otter%20vs%20Whisper&lens=student";
+    render(<App />);
+    const links = screen.getAllByRole("link", { name: /Official site/ });
+    expect(links.length).toBe(2);
+    for (const link of links) {
+        expect(link).toHaveAttribute("rel", "noopener noreferrer");
+        expect(link.getAttribute("href")).toMatch(/^https:\/\//);
+    }
+});
+
+test("Claude mode panel only accepts Anthropic-shaped keys and keeps them in session storage", () => {
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: /Local mode/ }));
+    fireEvent.change(screen.getByLabelText("Anthropic API key"), { target: { value: "not-a-key" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save key" }));
+    expect(screen.getByRole("alert")).toHaveTextContent(/sk-ant-/);
+
+    const key = "sk-ant-" + "b".repeat(40);
+    fireEvent.change(screen.getByLabelText("Anthropic API key"), { target: { value: key } });
+    fireEvent.click(screen.getByRole("button", { name: "Save key" }));
+    expect(window.sessionStorage.getItem("kai-anthropic-key")).toBe(key);
+    expect(window.localStorage.getItem("kai-anthropic-key")).toBeNull();
+    expect(screen.getByRole("button", { name: /Claude mode on/ })).toBeInTheDocument();
+});
+
+test("catalog filters and the method page benchmark render", () => {
+    window.location.hash = "#/catalog";
+    const { unmount } = render(<App />);
+    fireEvent.change(screen.getByLabelText("Cost"), { target: { value: "open" } });
+    expect(screen.getByRole("status")).toHaveTextContent(/tools?$/);
+    expect(screen.getAllByText("Open source").length).toBeGreaterThan(1);
+    unmount();
+
+    window.location.hash = "#/method";
+    render(<App />);
+    expect(screen.getByRole("heading", { name: "Benchmark" })).toBeInTheDocument();
+    expect(screen.getByText("Core set: top-3")).toBeInTheDocument();
+});
+
+test("unknown pages and tools show a friendly not-found page", () => {
+    window.location.hash = "#/tool/not-a-tool";
+    render(<App />);
+    expect(screen.getByRole("heading", { name: "Page not found" })).toBeInTheDocument();
 });

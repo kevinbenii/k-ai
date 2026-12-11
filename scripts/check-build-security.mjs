@@ -20,6 +20,8 @@ for (const file of files) {
 const html = readFileSync(join(root, "index.html"), "utf8");
 if (!html.includes('http-equiv="Content-Security-Policy"')) problems.push("index.html has no Content Security Policy");
 if (/<script(?![^>]*\bsrc=)[^>]*>/i.test(html)) problems.push("index.html has an inline script (blocked by the CSP)");
+if (/unsafe-inline|unsafe-eval/.test(html)) problems.push("the CSP allows unsafe-inline or unsafe-eval");
+if (/<style[\s>]/i.test(html)) problems.push("index.html has an inline <style> (blocked by style-src 'self')");
 
 // No obvious secrets in built JS/HTML
 const secretPatterns = [

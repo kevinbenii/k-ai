@@ -1,41 +1,28 @@
-import React from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
-import Layout from './Layout';
-import Home from './pages/home/Home';
-import AIDirectory from './pages/aidirectory/AIDirectory';
-import EducationAndResearch from './pages/educationandresearch/EducationAndResearch';
-import CodingAndTechnology from './pages/codingandtechnology/CodingAndTechnology';
-import BusinessAndProductivity from './pages/businessandproductivity/BusinessAndProductivity';
-import WritingAndCreativity from './pages/writingandcreativity/WritingAndCreativity';
-import Help from './pages/help/Help';
-import About from './pages/about/About';
-import Study from './pages/study/Study';
-import CodeFixer from './pages/codefixer/CodeFixer';
-import Task from './pages/task/Task';
-import Write from './pages/write/Write';
+import { HashRouter, Routes, Route } from "react-router-dom";
+import Layout from "./Layout";
+import Ask from "./pages/Ask";
+import Brief from "./pages/Brief";
+import Catalog from "./pages/Catalog";
+import ToolPage from "./pages/ToolPage";
+import Compare from "./pages/Compare";
+import Method from "./pages/Method";
+import NotFound from "./pages/NotFound";
 
-// Pages
-const App = () => {
-  return (
+// Hash routing so deep links work on GitHub Pages
+const App = () => (
     <HashRouter>
-      <Routes>
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Home />} />
-          <Route path="directory" element={<AIDirectory />} />
-          <Route path="education" element={<EducationAndResearch />} />
-          <Route path="coding" element={<CodingAndTechnology />} />
-          <Route path="business" element={<BusinessAndProductivity />} />
-          <Route path="writing" element={<WritingAndCreativity />} />
-          <Route path="help" element={<Help />} />
-          <Route path="about" element={<About />} />
-          <Route path="study" element={<Study />} />
-          <Route path="codefixer" element={<CodeFixer />} />
-          <Route path="task" element={<Task />} />
-          <Route path="write" element={<Write />} />
-        </Route>
-      </Routes>
+        <Routes>
+            <Route path="/" element={<Layout />}>
+                <Route index element={<Ask />} />
+                <Route path="brief" element={<Brief />} />
+                <Route path="catalog" element={<Catalog />} />
+                <Route path="tool/:id" element={<ToolPage />} />
+                <Route path="compare" element={<Compare />} />
+                <Route path="method" element={<Method />} />
+                <Route path="*" element={<NotFound />} />
+            </Route>
+        </Routes>
     </HashRouter>
-  );
-};
+);
 
 export default App;
