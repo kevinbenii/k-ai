@@ -134,6 +134,20 @@ export const parseResponse = (response, sourceCount) => {
     return cleanAnswer(data, sourceCount);
 };
 
+// While a schema-constrained answer streams in, the JSON is incomplete. This pulls out the
+// bottom line written so far, so the reply can appear word by word. It is only a preview:
+// the finished answer is still parsed and checked by parseResponse before it replaces it.
+export const partialBottomLine = (jsonSoFar) => {
+    const m = /"bottom_line"\s*:\s*\{[^{}]*?"text"\s*:\s*"((?:[^"\\]|\\.)*)/.exec(String(jsonSoFar || "").slice(0, 20000));
+    if (!m) return "";
+    const raw = m[1].replace(/\\u[0-9a-fA-F]{0,3}$/, ""); // drop a half-received \uXXXX escape
+    try {
+        return clamp(JSON.parse(`"${raw}"`), LIMITS.text);
+    } catch {
+        return "";
+    }
+};
+
 // ---------- Errors ----------
 
 const isA = (error, Type) => typeof Type === "function" && error instanceof Type;
@@ -160,7 +174,8 @@ export const friendlyError = (error, Anthropic) => {
 export const loadSdk = async () => (await import("@anthropic-ai/sdk")).default;
 
 // Rewrites a local brief's prose with Claude, keeping the same numbered sources
-export const askClaude = async ({ brief, earlier, apiKey, sdk }) => {
+// onPreview (optional) streams the reply and gets the bottom line written so far
+export const askClaude = async ({ brief, earlier, apiKey, sdk, onPreview }) => {
     const Anthropic = sdk || (await loadSdk());
     const client = new Anthropic({
         apiKey,
@@ -169,7 +184,7 @@ export const askClaude = async ({ brief, earlier, apiKey, sdk }) => {
         maxRetries: 1
     });
     try {
-        const response = await client.beta.messages.create({
+        const params = {
             model: MODEL,
             max_tokens: 16000,
             betas: ["server-side-fallback-2026-07-01"],
@@ -177,7 +192,22 @@ export const askClaude = async ({ brief, earlier, apiKey, sdk }) => {
             output_config: { effort: "low", format: { type: "json_schema", schema: ANSWER_SCHEMA } },
             system: buildSystem(brief.lens),
             messages: [{ role: "user", content: buildUserMessage({ question: brief.question, sources: brief.sources, earlier }) }]
-        });
+        };
+        let response;
+        if (typeof onPreview === "function" && typeof client.beta.messages.stream === "function") {
+            const stream = client.beta.messages.stream(params);
+            let last = "";
+            stream.on("text", (_delta, snapshot) => {
+                const preview = partialBottomLine(snapshot);
+                if (preview && preview !== last) {
+                    last = preview;
+                    onPreview(preview);
+                }
+            });
+            response = await stream.finalMessage();
+        } else {
+            response = await client.beta.messages.create(params);
+        }
         return { answer: parseResponse(response, brief.sources.length) };
     } catch (error) {
         return { error: friendlyError(error, Anthropic) };
