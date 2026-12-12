@@ -39,6 +39,9 @@
 .kai-msg__name { margin: 4px 0 0; display: flex; align-items: center; gap: 8px; font-family: var(--kai-head); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--kb-muted); }
 .kai-msg__text { margin: 0; font-size: 1.0625rem; line-height: 1.7; color: var(--kb-ink); }
 .kai-msg__text .kai-cite { text-decoration: none; }
+.kai-msg__text--live::after { content: ""; display: inline-block; width: 0.5em; height: 1em; margin-left: 2px; vertical-align: -0.15em; background: currentColor; opacity: 0.6; animation: kai-caret 1s steps(1) infinite; }
+@keyframes kai-caret { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .kai-msg__text--live::after { animation: none; } }
 .kai-msg__nudge { margin: 0; color: var(--kb-muted); font-size: 15px; }
 .kai-msg__tools { list-style: none; margin: 0; padding: 6px; display: grid; gap: 2px; border: 1px solid var(--kb-line); border-radius: 14px; background: rgba(255, 255, 255, .015); }
 .kai-msg__tools li { display: grid; grid-template-columns: 16px 22px minmax(0, 1fr) auto 28px; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 10px; font-size: 14.5px; }
