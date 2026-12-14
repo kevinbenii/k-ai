@@ -1,5 +1,5 @@
 import { vi } from "vitest";
-import { isValidKey, saveKey, loadKey, forgetKey, isKeyRemembered, buildUserMessage, buildSystem, cleanAnswer, parseResponse, friendlyError, askClaude } from "@/lib/ai";
+import { isValidKey, saveKey, loadKey, forgetKey, isKeyRemembered, buildUserMessage, buildSystem, cleanAnswer, parseResponse, friendlyError, askClaude, partialBottomLine } from "@/lib/ai";
 import { answerLocally } from "@/lib/answer";
 
 const fakeKey = "sk-ant-" + "a".repeat(40);
@@ -111,6 +111,62 @@ describe("askClaude", () => {
         class FakeSdk { constructor() { this.beta = { messages: { create: () => Promise.reject(new Error("network")) } }; } }
         Object.assign(FakeSdk, { APIError: class extends Error {} });
         const result = await askClaude({ brief, apiKey: fakeKey, sdk: FakeSdk });
+        expect(result.error).toMatch(/local answer/);
+    });
+});
+
+describe("partialBottomLine", () => {
+    test("reads the bottom line from incomplete JSON", () => {
+        expect(partialBottomLine('{"bottom_line":{"text":"Use DeepL for')).toBe("Use DeepL for");
+        expect(partialBottomLine('{"bottom_line":{"sources":[1,2],"text":"Pick Otter')).toBe("Pick Otter");
+        expect(partialBottomLine('{"bottom_line":{"text":"Done.","sources":[1]},"points":[{"text":"other')).toBe("Done.");
+    });
+    test("handles escapes, including one cut in half", () => {
+        expect(partialBottomLine('{"bottom_line":{"text":"Say \\"hi\\" caf\\u00e9')).toBe('Say "hi" café');
+        expect(partialBottomLine('{"bottom_line":{"text":"caf\\u00')).toBe("caf");
+        expect(partialBottomLine('{"bottom_line":{"text":"end\\')).toBe("end");
+    });
+    test("returns nothing before the bottom line starts or for junk", () => {
+        expect(partialBottomLine("")).toBe("");
+        expect(partialBottomLine('{"bottom_')).toBe("");
+        expect(partialBottomLine(null)).toBe("");
+        expect(partialBottomLine('{"points":[{"text":"not the bottom line')).toBe("");
+    });
+    test("caps the preview length", () => {
+        expect(partialBottomLine(`{"bottom_line":{"text":"${"a".repeat(5000)}`).length).toBe(420);
+    });
+});
+
+describe("askClaude streaming", () => {
+    test("streams previews when asked, then returns the checked answer", async () => {
+        const full = JSON.stringify(good);
+        const handlers = {};
+        const stream = vi.fn(() => ({
+            on: (event, fn) => { handlers[event] = fn; },
+            finalMessage: async () => {
+                let snap = "";
+                for (const chunk of [full.slice(0, 30), full.slice(30, 60), full.slice(60)]) {
+                    snap += chunk;
+                    handlers.text(chunk, snap);
+                }
+                return { stop_reason: "end_turn", content: [{ type: "text", text: full }] };
+            }
+        }));
+        const create = vi.fn();
+        class FakeSdk { constructor() { this.beta = { messages: { create, stream } }; } }
+        Object.assign(FakeSdk, { APIError: class extends Error {} });
+        const previews = [];
+        const result = await askClaude({ brief, apiKey: fakeKey, sdk: FakeSdk, onPreview: (t) => previews.push(t) });
+        expect(create).not.toHaveBeenCalled();
+        expect(stream.mock.calls[0][0].output_config.format.type).toBe("json_schema");
+        expect(previews.length).toBeGreaterThan(0);
+        expect(previews.at(-1)).toBe(good.bottom_line.text);
+        expect(result.answer.bottomLine.text).toBe(good.bottom_line.text);
+    });
+    test("a failed stream still falls back to the local answer", async () => {
+        class FakeSdk { constructor() { this.beta = { messages: { create: vi.fn(), stream: () => ({ on: () => {}, finalMessage: () => Promise.reject(new Error("network")) }) } }; } }
+        Object.assign(FakeSdk, { APIError: class extends Error {} });
+        const result = await askClaude({ brief, apiKey: fakeKey, sdk: FakeSdk, onPreview: () => {} });
         expect(result.error).toMatch(/local answer/);
     });
 });

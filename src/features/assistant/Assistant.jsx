@@ -16,6 +16,10 @@ const VOICE_KEY = "kai-nyansa-voice";
 const loadVoiceOn = () => { try { return window.sessionStorage.getItem(VOICE_KEY) === "on"; } catch { return false; } };
 const saveVoiceOn = (on) => { try { window.sessionStorage.setItem(VOICE_KEY, on ? "on" : "off"); } catch { /* ignore */ } };
 
+// Each new turn gets an id so streamed previews and the final answer land on the right message
+let turnSeq = 0;
+const nextId = () => `t${++turnSeq}`;
+
 // "text [1] more" -> text with numbered chips that point at the sources below
 const Grounded = ({ text, sources }) => String(text).split(/\s*\[(\d+)\]/).map((part, i) => {
     if (i % 2 === 0) return <span key={i}>{part}</span>;
@@ -28,15 +32,18 @@ const Grounded = ({ text, sources }) => String(text).split(/\s*\[(\d+)\]/).map((
 const Answer = ({ turn, onAsk }) => {
     const { answer, claude, status } = turn;
     const brief = answer.brief;
+    const preview = !claude && status === "thinking" ? turn.preview : "";
     const text = claude ? claude.bottomLine.text : answer.text;
     return (
         <div className="kai-msg kai-msg--ai">
             <span className="kai-msg__who" aria-hidden="true"><span className="kai-msg__dot" /></span>
             <div className="kai-msg__body">
                 <p className="kai-msg__name">{NAME}{claude && <span className="kai-chip kai-chip--claude">Written by Claude</span>}</p>
-                {status === "thinking" && <p className="kai-thinking" role="status"><span className="kai-pulse" aria-hidden="true" /> Asking Claude. Here is my local answer meanwhile.</p>}
+                {status === "thinking" && <p className="kai-thinking" role="status"><span className="kai-pulse" aria-hidden="true" /> {preview ? "Claude is writing…" : "Asking Claude. Here is my local answer meanwhile."}</p>}
                 {turn.claudeError && <p className="kai-note" role="status">{turn.claudeError}</p>}
-                <p className="kai-msg__text">{brief ? <Grounded text={text} sources={brief.sources} /> : text}</p>
+                {preview
+                    ? <p className="kai-msg__text kai-msg__text--live">{preview}</p>
+                    : <p className="kai-msg__text">{brief ? <Grounded text={text} sources={brief.sources} /> : text}</p>}
                 {brief && (
                     <ol className="kai-msg__tools" aria-label="Shortlist">
                         {brief.results.slice(0, 4).map((r, i) => (
@@ -70,7 +77,7 @@ const Assistant = () => {
     const [text, setText] = useState("");
     const [voiceOn, setVoiceOn] = useState(loadVoiceOn);
     const previous = useRef(initial.previous);
-    const requested = useRef(new WeakSet());
+    const requested = useRef(new Set());
     const endRef = useRef(null);
     const inputRef = useRef(null);
     const hello = useMemo(() => greeting(), []);
@@ -88,7 +95,7 @@ const Assistant = () => {
         } else {
             if (r.brief) previous.current = r.brief;
             const useClaude = Boolean(apiKey) && claudeOn && Boolean(r.brief);
-            setTurns((current) => [...current, { q, lens: r.lens, answer: r, claude: null, status: useClaude ? "thinking" : "done" }].slice(-24));
+            setTurns((current) => [...current, { id: nextId(), q, lens: r.lens, answer: r, claude: null, status: useClaude ? "thinking" : "done" }].slice(-24));
         }
         setText("");
         if (voiceOn) speak(spoken(r));
@@ -102,11 +109,13 @@ const Assistant = () => {
     // Claude rewrites a grounded answer when the visitor has added a key
     useEffect(() => {
         turns.forEach((turn, i) => {
-            if (turn.status !== "thinking" || requested.current.has(turn)) return;
-            requested.current.add(turn);
+            if (turn.status !== "thinking" || requested.current.has(turn.id)) return;
+            requested.current.add(turn.id);
             const earlier = i > 0 ? turns[i - 1].q : "";
-            askClaude({ brief: turn.answer.brief, earlier, apiKey }).then(({ answer, error }) => {
-                setTurns((current) => current.map((t) => (t === turn ? { ...t, claude: answer || null, claudeError: error || "", status: "done" } : t)));
+            const update = (patch) => setTurns((current) => current.map((t) => (t.id === turn.id ? { ...t, ...patch } : t)));
+            // Stream the bottom line as it is written; the checked answer replaces it at the end
+            askClaude({ brief: turn.answer.brief, earlier, apiKey, onPreview: (preview) => update({ preview }) }).then(({ answer, error }) => {
+                update({ claude: answer || null, claudeError: error || "", status: "done", preview: "" });
             });
         });
     }, [turns, apiKey]);

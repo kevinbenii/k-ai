@@ -19,7 +19,7 @@ It works with no key, no sign-up and no server: retrieval and answer writing run
 ![A brief with numbered citations, decision matrix and receipts](docs/brief.webp)
 
 ## What makes it different
-- **Nyansa, an always-ready assistant.** A conversational desk with voice in (browser speech recognition) and spoken replies, a greeting that fits the time of day, starter questions, session memory, follow-ups like "which of these are free?", and `Ctrl/Cmd + K` to focus. It learns your lens from plain words ("I'm a developer") and every answer carries numbered source chips, a shortlist and a link to the full brief.
+- **Nyansa, an always-ready assistant.** A conversational desk with voice in (browser speech recognition) and spoken replies, a greeting that fits the time of day, starter questions, session memory, follow-ups like "which of these are free?", and `Ctrl/Cmd + K` to focus. It learns your lens from plain words ("I'm a developer") and every answer carries numbered source chips, a shortlist and a link to the full brief. With Claude mode on, the reply streams in word by word and the checked, cited answer replaces it when it finishes.
 - **Briefs, not chat.** Answers follow a consulting-style format (bottom line, key points, decision matrix, watch-outs, keep digging) instead of a wall of text.
 - **Receipts for every claim.** Citation chips link each sentence to its source card; hovering a chip highlights the receipt.
 - **Lenses.** Student, Builder, Analyst or Strategist reorder results for the reader's goal (free first, APIs and open source, data tools, team cost and risk). A lens never hides a tool.
