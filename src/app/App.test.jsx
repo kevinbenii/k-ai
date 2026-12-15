@@ -141,3 +141,15 @@ test("voice controls only appear where the browser supports them", () => {
     render(<App />);
     expect(screen.queryByRole("button", { name: "Speak your question" })).toBeNull();   // jsdom has no speech recognition
 });
+
+test("copy link shares the latest question as a brief link", async () => {
+    const writeText = vi.fn(() => Promise.resolve());
+    Object.defineProperty(navigator, "clipboard", { value: { writeText }, configurable: true });
+    window.location.hash = "#/brief?q=transcribe%20lectures&lens=student";
+    render(<App />);
+    fireEvent.click(screen.getByRole("button", { name: /Copy link/ }));
+    expect(writeText).toHaveBeenCalledTimes(1);
+    const url = new URL(writeText.mock.calls[0][0]);
+    expect(url.hash).toBe("#/brief?q=transcribe+lectures&lens=student");
+    expect(await screen.findByText("Link copied")).toBeInTheDocument();
+});

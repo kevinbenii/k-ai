@@ -3,6 +3,8 @@
 .kai-thread__bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: var(--kb-s3); margin-bottom: var(--kb-s4); color: var(--kb-muted); }
 .kai-thread__bar p { margin: 0; font-size: 13.5px; }
 .kai-thread__bar strong { color: #fafafa; }
+.kai-thread__status { flex-basis: 100%; text-align: right; font-size: 13px; min-height: 1em; }
+.kai-thread__status:empty { display: none; }
 .kai-brief { padding: clamp(20px, 3.5vw, 44px); margin-bottom: var(--kb-s5); border-radius: var(--kai-radius-lg); scroll-margin-top: 96px; animation: kai-rise .45s var(--kb-ease) both; }
 @keyframes kai-rise { from { opacity: 0; transform: translateY(8px); } }
 .kai-brief__meta { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 var(--kb-s3); }
