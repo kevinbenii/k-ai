@@ -67,6 +67,22 @@ const Brief = () => {
 
     const ask = (text) => navigate(briefPath(text, lens));
 
+    // Share the latest question: the link re-runs it locally for whoever opens it (no answer text is sent anywhere).
+    const [copied, setCopied] = useState({ msg: "", at: 0 });   // message is shown only for the thread length it was made at
+    const copyLink = () => {
+        const last = turns[turns.length - 1];
+        if (!last) return;
+        const url = `${window.location.origin}${window.location.pathname}#${briefPath(last.q, last.lens)}`;
+        const at = turns.length;
+        const done = (msg) => setCopied({ msg, at });
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(() => done("Link copied"), () => done("Copy failed: use the address bar"));
+        } else {
+            done("Copy failed: use the address bar");
+        }
+    };
+    const copyMsg = copied.at === turns.length ? copied.msg : "";
+
     const startOver = () => {
         clearThread();
         setTurns([]);
@@ -90,8 +106,10 @@ const Brief = () => {
                 <p><strong>{turns.length}</strong> {turns.length === 1 ? "question" : "questions"} in this brief</p>
                 <div className="kai-row">
                     {!apiKey && <button type="button" className="kai-btn kai-btn--ghost" onClick={openPanel}><Icon name="spark" /> Write it with Claude</button>}
+                    <button type="button" className="kai-btn kai-btn--ghost" onClick={copyLink}><Icon name="upright" /> Copy link</button>
                     <button type="button" className="kai-btn kai-btn--ghost" onClick={startOver}><Icon name="plus" /> New brief</button>
                 </div>
+                <span className="kai-muted kai-thread__status" role="status">{copyMsg}</span>
             </div>
             {turns.map((turn, i) => (
                 <div key={i} ref={i === turns.length - 1 ? endRef : undefined}>
