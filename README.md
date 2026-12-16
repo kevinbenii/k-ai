@@ -30,15 +30,16 @@ It works with no key, no sign-up and no server: retrieval and answer writing run
 - **Auditable.** The Method page explains the pipeline and runs the benchmark live in the browser.
 
 ## Results
-Benchmark of 65 questions with known good answers (`src/data/evalset.js`), scored by `src/lib/evaluate.js` and enforced in CI:
+Benchmark of 75 questions with known good answers (`src/data/evalset.js`), scored by `src/lib/evaluate.js` and enforced in CI:
 
 | Set | Questions | Top-1 | Top-3 | MRR |
 | --- | --- | --- | --- | --- |
 | Core (task wording) | 40 | 97.5% | 100% | 0.988 |
-| Hard (everyday wording that avoids catalog words) | 15 | 86.7% | 100% | 0.92 |
-| Holdout (everyday wording, written before the last tuning pass) | 10 | 90% | 100% | 0.93 |
+| Hard (everyday wording that avoids catalog words) | 15 | 100% | 100% | 1.00 |
+| Holdout (everyday wording, written before the 2026-12-11 tuning pass) | 10 | 100% | 100% | 1.00 |
+| Holdout v2 (written before the 2026-12-16 privacy pass, never tuned on) | 10 | 60% | 80% | 0.75 |
 
-An everyday-vocabulary layer in the query parser ("crashing" means debugging, "on my machine" means local) lifted the hard set from 60% to 86.7% top-1. Because that layer was tuned while looking at the hard set, a fresh holdout set was written first and measured before and after: 60% to 90% top-1, 70% to 100% top-3. All 65 questions score in about 5 ms in a browser.
+An everyday-vocabulary layer in the query parser ("crashing" means debugging, "on my machine" means local) lifted the hard set from 60% to 86.7% top-1. Because that layer was tuned while looking at the hard set, a fresh holdout set was written first and measured before and after: 60% to 90% top-1, 70% to 100% top-3. A second pass (privacy and local wording: "cloud", "chatting", and reading "machine learning" as one phrase so it no longer counts as "my machine") took the hard set to 100% top-1 and the first holdout to 100%. Holdout v2 was written before that pass and did not move (60% top-1, 80% top-3): the misses are new wording such as "no wifi", "without uploading it" and "flashcards", which is the case for embeddings or query rewriting. All 75 questions score in about 5 ms in a browser.
 
 - 43 tools across 12 categories, each with an official link, pricing model, platforms, API and offline flags, and a watch-out.
 - 100% of claims in local briefs cite a source (checked by tests for every answer type).

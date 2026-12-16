@@ -15,17 +15,18 @@ const score = (rows) => {
 
 export const evaluate = ({ lens = "student", questions = evalset } = {}) => {
     const started = Date.now();
-    const rows = questions.map(({ q, expect, hard, holdout }) => {
+    const rows = questions.map(({ q, expect, hard, holdout, holdout2 }) => {
         const ids = search(q, { lens: safeLens(lens), limit: 10 }).map((r) => r.tool.id);
         const rank = ids.findIndex((id) => expect.includes(id)) + 1;   // 0 = not found
-        return { q, expect, top: ids.slice(0, 3), rank, hard: Boolean(hard), holdout: Boolean(holdout) };
+        return { q, expect, top: ids.slice(0, 3), rank, hard: Boolean(hard), holdout: Boolean(holdout), holdout2: Boolean(holdout2) };
     });
     return {
         rows,
         ...score(rows),
-        core: score(rows.filter((r) => !r.hard && !r.holdout)),
+        core: score(rows.filter((r) => !r.hard && !r.holdout && !r.holdout2)),
         hard: score(rows.filter((r) => r.hard)),
         holdout: score(rows.filter((r) => r.holdout)),
+        holdout2: score(rows.filter((r) => r.holdout2)),
         ms: Date.now() - started
     };
 };
