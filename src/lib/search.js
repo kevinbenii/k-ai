@@ -38,7 +38,10 @@ const SYNONYMS = {
     interview: "transcription", memo: "audio transcription", memos: "audio transcription",
     machine: "local laptop", computer: "local laptop", device: "local", chatbot: "chat", chatbots: "chat",
     nurse: "staff shifts", care: "caregiver homecare", staffing: "staff scheduling", weekend: "shifts", weekends: "shifts",
-    internet: "web", online: "web", source: "sources citations", cite: "citations", fact: "citations research", facts: "citations research"
+    internet: "web", online: "web", source: "sources citations", cite: "citations", fact: "citations research", facts: "citations research",
+    // Privacy and local-use wording (added 2026-12-16; checked on holdout v2, which was written first).
+    // Words that appear in holdout v2 were left out on purpose so it stays an honest test.
+    cloud: "private local", chatting: "chat", chats: "chat", secret: "private", sensitive: "private", personal: "private"
 };
 
 // Light stemming so "summaries" matches "summarize" and "charts" matches "chart"
@@ -53,8 +56,10 @@ const stem = (word) => {
         .replace(/s$/, "");
 };
 
-export const tokenize = (text) => String(text || "")
-    .toLowerCase()
+// Phrases read as one idea before splitting, so "machine learning" is not taken as "my machine" (local).
+const PHRASES = [[/\bmachine[\s-]+learning\b/g, "ml"], [/\bon[\s-]+device\b/g, "local"]];
+
+export const tokenize = (text) => PHRASES.reduce((t, [re, to]) => t.replace(re, to), String(text || "").toLowerCase())
     .replace(/[^a-z0-9+#\s-]/g, " ")
     .split(/[\s-]+/)
     .filter((word) => word && !STOP.has(word))
