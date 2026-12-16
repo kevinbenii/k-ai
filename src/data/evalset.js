@@ -69,7 +69,19 @@ const evalset = [
     { q: "find the source for a fact I saw online", expect: ["perplexity", "consensus"], holdout: true },
     { q: "make a logo and poster for my church event", expect: ["canva", "firefly"], holdout: true },
     { q: "read my mom's text messages from Twi into English", expect: ["google-translate", "khaya"], holdout: true },
-    { q: "show sales trends to my boss in a chart", expect: ["power-bi", "tableau", "julius"], holdout: true }
+    { q: "show sales trends to my boss in a chart", expect: ["power-bi", "tableau", "julius"], holdout: true },
+
+    // Holdout v2: written 2026-12-16 BEFORE the privacy/local wording change below it in search.js, never tuned on.
+    { q: "use AI on a plane with no wifi", expect: ["ollama", "lm-studio"], holdout2: true },
+    { q: "summarize a confidential contract without uploading it anywhere", expect: ["ollama", "lm-studio"], holdout2: true },
+    { q: "subtitles for a lecture recording", expect: ["whisper", "otter", "descript"], holdout2: true },
+    { q: "fix the grammar in my cover letter", expect: ["grammarly", "quillbot"], holdout2: true },
+    { q: "which parts of town flood first", expect: ["arcgis", "qgis", "earth-engine"], holdout2: true },
+    { q: "write product descriptions for my online store", expect: ["shopify-magic"], holdout2: true },
+    { q: "clone my voice to read my blog posts aloud", expect: ["elevenlabs", "descript"], holdout2: true },
+    { q: "an editor that writes code for me as I type", expect: ["cursor", "github-copilot"], holdout2: true },
+    { q: "make study flashcards from my textbook chapter", expect: ["notebooklm"], holdout2: true },
+    { q: "connect my email to Slack without coding", expect: ["zapier"], holdout2: true }
 ];
 
 export default evalset;
