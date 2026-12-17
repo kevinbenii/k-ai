@@ -143,6 +143,16 @@ const Assistant = () => {
         if (!next) cancel();
     };
 
+    // One click to forget the thread (typing "start over" still works too)
+    const newChat = () => {
+        previous.current = null;
+        clearChat();
+        cancel();
+        setTurns([]);
+        setText("");
+        inputRef.current?.focus();
+    };
+
     const submit = (event) => {
         event.preventDefault();
         send(text);
@@ -197,6 +207,11 @@ const Assistant = () => {
             </form>
             <div className="kai-console__bar">
                 <LensPicker value={lens} onChange={setLens} idPrefix="nyansa-lens" />
+                {turns.length > 0 && (
+                    <button type="button" className="kai-console__new" onClick={newChat}>
+                        New chat
+                    </button>
+                )}
                 {canSpeak && (
                     <label className="kai-check">
                         <input type="checkbox" checked={voiceOn} onChange={toggleVoice} /> Speak replies
