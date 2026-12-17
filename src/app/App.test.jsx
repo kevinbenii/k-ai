@@ -136,6 +136,20 @@ test("Nyansa greets, answers with sources and remembers the thread", () => {
     expect(screen.queryAllByRole("list", { name: "Shortlist" })).toHaveLength(0);
 });
 
+test("New chat forgets the thread in one click", () => {
+    window.location.hash = "#/assistant";
+    render(<App />);
+    expect(screen.queryByRole("button", { name: "New chat" })).toBeNull();
+    fireEvent.change(screen.getByLabelText("Message Nyansa"), { target: { value: "transcribe lectures" } });
+    fireEvent.click(screen.getByRole("button", { name: "Send" }));
+    expect(screen.getByRole("list", { name: "Shortlist" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "New chat" }));
+    expect(screen.queryAllByRole("list", { name: "Shortlist" })).toHaveLength(0);
+    expect(window.sessionStorage.getItem("kai-nyansa")).not.toMatch(/transcribe/);
+    expect(screen.queryByRole("button", { name: "New chat" })).toBeNull();
+    expect(screen.getByLabelText("Message Nyansa")).toHaveFocus();
+});
+
 test("voice controls only appear where the browser supports them", () => {
     window.location.hash = "#/assistant";
     render(<App />);
